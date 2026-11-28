@@ -32,7 +32,12 @@ Future<void> main() async {
     return true;
   };
 
-  await dotenv.load(fileName: '.env');
+  const envFile = String.fromEnvironment('ENV_FILE', defaultValue: '.env');
+  try {
+    await dotenv.load(fileName: envFile);
+  } catch (_) {
+    await dotenv.load(fileName: '.env');
+  }
   await initializeDateFormatting('id_ID', null);
   runApp(const ProviderScope(child: FitFlowAdminApp()));
 }

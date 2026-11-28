@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../constants/api_constants.dart';
 import '../../features/auth/providers/auth_provider.dart';
 
 const _tokenKey = 'auth_token';
@@ -38,7 +38,7 @@ final secureStorageProvider = Provider<FlutterSecureStorage>(
 );
 
 final dioProvider = Provider<Dio>((ref) {
-  final baseUrl = dotenv.env['API_URL'] ?? 'https://api.fitflow.id';
+  final baseUrl = ApiConstants.baseUrl;
   final storage = ref.watch(secureStorageProvider);
 
   final dio = Dio(

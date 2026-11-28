@@ -700,13 +700,104 @@ class ApiRepository {
   }
 
   Future<AttendanceStats> getAttendanceStatistics(int gymId, {String? startDate, String? endDate, String? staffId}) async {
-    final res = await _ref.read(dioProvider).get('/attendance/statistics', queryParameters: {
-      'gymId': gymId,
-      if (startDate != null) 'startDate': startDate,
-      if (endDate != null) 'endDate': endDate,
-      if (staffId != null) 'staffId': staffId,
-    });
-    return AttendanceStats.fromJson(res.data as Map<String, dynamic>);
+    final dio = _ref.read(dioProvider);
+    final responses = await Future.wait([
+      dio.get('/attendance/history', queryParameters: {
+        'gymId': gymId,
+        if (startDate != null) 'startDate': startDate,
+        if (endDate != null) 'endDate': endDate,
+      }),
+      dio.get('/attendance/schedule', queryParameters: {'gymId': gymId}),
+    ]);
+
+    final rawRecords = (responses[0].data is List) ? responses[0].data as List : const [];
+    final rawSchedules = (responses[1].data is List) ? responses[1].data as List : const [];
+
+    final filteredRecords = rawRecords.whereType<Map<String, dynamic>>().where((r) {
+      if (staffId == null || staffId.isEmpty) return true;
+      final adminId = (r['adminId'] as num?)?.toInt();
+      final trainerId = (r['trainerId'] as num?)?.toInt();
+      final recStaffId = adminId != null
+          ? 'admin-$adminId'
+          : (trainerId != null ? 'trainer-$trainerId' : '');
+      return recStaffId == staffId;
+    }).toList();
+
+    final scheduleMap = <String, String>{};
+    for (final s in rawSchedules.whereType<Map<String, dynamic>>()) {
+      final adminId = (s['adminId'] as num?)?.toInt();
+      final trainerId = (s['trainerId'] as num?)?.toInt();
+      final sStaffId = adminId != null
+          ? 'admin-$adminId'
+          : (trainerId != null ? 'trainer-$trainerId' : '');
+      final dow = (s['dayOfWeek'] as num?)?.toInt();
+      final startTime = s['startTime']?.toString();
+      if (sStaffId.isNotEmpty && dow != null && startTime != null) {
+        scheduleMap['$sStaffId:$dow'] = startTime;
+      }
+    }
+
+    int onTimeCount = 0;
+    int lateCount = 0;
+    final dailyCounts = <String, int>{};
+
+    for (final r in filteredRecords) {
+      final dateStr = r['date']?.toString() ?? '';
+      if (dateStr.isNotEmpty) {
+        dailyCounts[dateStr] = (dailyCounts[dateStr] ?? 0) + 1;
+      }
+
+      final adminId = (r['adminId'] as num?)?.toInt();
+      final trainerId = (r['trainerId'] as num?)?.toInt();
+      final recStaffId = adminId != null
+          ? 'admin-$adminId'
+          : (trainerId != null ? 'trainer-$trainerId' : '');
+      final checkInDt = DateTime.tryParse(r['checkInTime']?.toString() ?? '')?.toLocal();
+
+      bool isLate = false;
+      if (checkInDt != null) {
+        final dow = checkInDt.weekday % 7; // 0 = Sunday .. 6 = Saturday
+        final schedStart = scheduleMap['$recStaffId:$dow'];
+        if (schedStart != null) {
+          final parts = schedStart.split(':');
+          if (parts.length >= 2) {
+            final sh = int.tryParse(parts[0]) ?? 0;
+            final sm = int.tryParse(parts[1]) ?? 0;
+            final checkMins = checkInDt.hour * 60 + checkInDt.minute;
+            final schedMins = sh * 60 + sm;
+            if (checkMins > schedMins) {
+              isLate = true;
+            }
+          }
+        }
+      }
+      if (isLate) {
+        lateCount++;
+      } else {
+        onTimeCount++;
+      }
+    }
+
+    final totalCheckIns = filteredRecords.length;
+    final pieChartData = totalCheckIns == 0
+        ? <PieChartData>[]
+        : <PieChartData>[
+            PieChartData(name: 'On Time', value: onTimeCount, color: '#22C55E'),
+            PieChartData(name: 'Late', value: lateCount, color: '#EF4444'),
+          ];
+
+    final sortedDates = dailyCounts.keys.toList()..sort();
+    final lineChartData = sortedDates
+        .map((d) => LineChartData(date: d, checkIns: dailyCounts[d] ?? 0))
+        .toList();
+
+    return AttendanceStats(
+      totalCheckIns: totalCheckIns,
+      onTimeCount: onTimeCount,
+      lateCount: lateCount,
+      pieChartData: pieChartData,
+      lineChartData: lineChartData,
+    );
   }
 
   Future<List<StaffInfo>> getStaffMembers(int gymId) async {

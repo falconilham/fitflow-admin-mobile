@@ -166,11 +166,24 @@ class _AddScheduleFormState extends ConsumerState<_AddScheduleForm> {
       return '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
     }
 
+    const dayIndexMap = {
+      'Sunday': 0,
+      'Monday': 1,
+      'Tuesday': 2,
+      'Wednesday': 3,
+      'Thursday': 4,
+      'Friday': 5,
+      'Saturday': 6,
+    };
+
     setState(() => loading = true);
     try {
+      final isAdmin = selectedStaffId!.startsWith('admin-');
+      final parsedStaffNum = int.tryParse(selectedStaffId!.split('-').last);
       await ref.read(apiRepositoryProvider).createStaffSchedule(gymId, {
-        'staffId': selectedStaffId,
-        'dayOfWeek': selectedDay,
+        'adminId': isAdmin ? parsedStaffNum : null,
+        'trainerId': isAdmin ? null : parsedStaffNum,
+        'dayOfWeek': dayIndexMap[selectedDay] ?? 1,
         'startTime': formatTime(startTime!),
         'endTime': formatTime(endTime!),
       });

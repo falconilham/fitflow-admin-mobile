@@ -86,23 +86,23 @@ class ProfileScreen extends ConsumerWidget {
             onPressed: () async {
               final confirm = await showDialog<bool>(
                 context: context,
-                builder: (_) => AlertDialog(
+                builder: (dialogCtx) => AlertDialog(
                   backgroundColor: AppColors.card,
                   title: const Text('Logout',
                       style: TextStyle(color: AppColors.textPrimary)),
                   content: const Text('Yakin ingin keluar?',
                       style: TextStyle(color: AppColors.textSecondary)),
                   actions: [
-                    TextButton(onPressed: () => Navigator.pop(context, false),
+                    TextButton(onPressed: () => Navigator.pop(dialogCtx, false),
                         child: const Text('Batal')),
-                    TextButton(onPressed: () => Navigator.pop(context, true),
+                    TextButton(onPressed: () => Navigator.pop(dialogCtx, true),
                         child: const Text('Logout',
                             style: TextStyle(color: AppColors.error))),
                   ],
                 ),
               );
               if (confirm == true) {
-                ref.read(authProvider.notifier).logout();
+                await ref.read(authProvider.notifier).logout();
               }
             },
           ),

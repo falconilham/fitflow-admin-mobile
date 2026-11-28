@@ -1068,14 +1068,54 @@ class StaffSchedule {
   });
 
   factory StaffSchedule.fromJson(Map<String, dynamic> json) {
+    const dayNames = [
+      'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+    ];
+
+    final rawDay = json['dayOfWeek'];
+    String resolvedDay = '';
+    if (rawDay is int && rawDay >= 0 && rawDay < dayNames.length) {
+      resolvedDay = dayNames[rawDay];
+    } else if (rawDay is num) {
+      final idx = rawDay.toInt();
+      resolvedDay = (idx >= 0 && idx < dayNames.length) ? dayNames[idx] : idx.toString();
+    } else if (rawDay is String) {
+      final idx = int.tryParse(rawDay);
+      resolvedDay = (idx != null && idx >= 0 && idx < dayNames.length) ? dayNames[idx] : rawDay;
+    }
+
+    final adminMap = json['Admin'] as Map<String, dynamic>?;
+    final trainerMap = json['Trainer'] as Map<String, dynamic>?;
+    final adminId = (json['adminId'] as num?)?.toInt();
+    final trainerId = (json['trainerId'] as num?)?.toInt();
+
+    final resolvedStaffId = json['staffId']?.toString() ??
+        (adminId != null
+            ? 'admin-$adminId'
+            : (trainerId != null ? 'trainer-$trainerId' : ''));
+    final resolvedStaffName = (json['staffName'] as String?) ??
+        (adminMap?['name'] as String?) ??
+        (adminMap?['email'] as String?) ??
+        (trainerMap?['name'] as String?) ??
+        'Staff';
+    final resolvedRole = (json['role'] as String?) ??
+        (adminMap?['role'] as String?) ??
+        ((trainerId != null || trainerMap != null) ? 'trainer' : 'admin');
+
     return StaffSchedule(
       id: (json['id'] as num?)?.toInt() ?? 0,
-      staffId: json['staffId']?.toString() ?? '',
-      staffName: json['staffName'] as String? ?? '',
-      role: json['role'] as String? ?? '',
-      dayOfWeek: json['dayOfWeek'] as String? ?? '',
-      startTime: json['startTime'] as String? ?? '',
-      endTime: json['endTime'] as String? ?? '',
+      staffId: resolvedStaffId,
+      staffName: resolvedStaffName,
+      role: resolvedRole,
+      dayOfWeek: resolvedDay,
+      startTime: json['startTime']?.toString() ?? '',
+      endTime: json['endTime']?.toString() ?? '',
     );
   }
 }
