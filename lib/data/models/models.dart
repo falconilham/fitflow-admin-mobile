@@ -282,6 +282,71 @@ class AccessControl {
   }
 }
 
+class OnboardingStatus {
+  final bool requireProfile;
+  final bool hasProfile;
+  final bool hasPackage;
+  final bool hasPtPackage;
+  final bool hasMember;
+  final bool hasCheckIn;
+  final int coreCompletedSteps;
+  final int coreTotalSteps;
+  final bool isCoreCompleted;
+  final int completedSteps;
+  final int totalSteps;
+  final bool isCompleted;
+
+  const OnboardingStatus({
+    this.requireProfile = false,
+    this.hasProfile = false,
+    this.hasPackage = false,
+    this.hasPtPackage = false,
+    this.hasMember = false,
+    this.hasCheckIn = false,
+    this.coreCompletedSteps = 0,
+    this.coreTotalSteps = 3,
+    this.isCoreCompleted = false,
+    this.completedSteps = 0,
+    this.totalSteps = 3,
+    this.isCompleted = false,
+  });
+
+  factory OnboardingStatus.fromJson(Map<String, dynamic> json) {
+    final requireProfile = json['requireProfile'] == true;
+    final hasProfile = json['hasProfile'] == true;
+    final hasPackage = json['hasPackage'] == true;
+    final hasPtPackage = json['hasPtPackage'] == true || json['hasPtPackages'] == true;
+    final hasMember = json['hasMember'] == true;
+    final hasCheckIn = json['hasCheckIn'] == true;
+    final fallbackCore = [
+      if (requireProfile) hasProfile,
+      hasPackage,
+      hasMember,
+      hasCheckIn,
+    ].where((e) => e).length;
+    final defaultCoreTotal = requireProfile ? 4 : 3;
+    final coreCompleted =
+        (json['coreCompletedSteps'] as num?)?.toInt() ?? fallbackCore;
+    final coreTotal =
+        (json['coreTotalSteps'] as num?)?.toInt() ?? defaultCoreTotal;
+    return OnboardingStatus(
+      requireProfile: requireProfile,
+      hasProfile: hasProfile,
+      hasPackage: hasPackage,
+      hasPtPackage: hasPtPackage,
+      hasMember: hasMember,
+      hasCheckIn: hasCheckIn,
+      coreCompletedSteps: coreCompleted,
+      coreTotalSteps: coreTotal,
+      isCoreCompleted: json['isCoreCompleted'] == true ||
+          coreCompleted >= coreTotal,
+      completedSteps: (json['completedSteps'] as num?)?.toInt() ?? coreCompleted,
+      totalSteps: (json['totalSteps'] as num?)?.toInt() ?? coreTotal,
+      isCompleted: json['isCompleted'] == true,
+    );
+  }
+}
+
 class DashboardStats {
   final int totalMembers;
   final int activeMembers;
@@ -298,6 +363,7 @@ class DashboardStats {
   final double dailyExpenses;
   final String? gymExpiryDate;
   final String? gymStatus;
+  final OnboardingStatus? onboardingStatus;
 
   const DashboardStats({
     required this.totalMembers,
@@ -315,6 +381,7 @@ class DashboardStats {
     this.dailyExpenses = 0.0,
     this.gymExpiryDate,
     this.gymStatus,
+    this.onboardingStatus,
   });
 
   factory DashboardStats.fromJson(Map<String, dynamic> json) {
@@ -322,6 +389,7 @@ class DashboardStats {
     final revenue = (json['revenue'] ?? 0) as num;
     final dailyExpenses = (json['dailyExpenses'] ?? 0) as num;
     final rawHourly = json['todayHourlyCheckIns'] as List<dynamic>? ?? const [];
+    final rawOnboarding = json['onboardingStatus'];
     return DashboardStats(
       totalMembers: (json['totalMembers'] as num?)?.toInt() ?? 0,
       activeMembers: (json['activeMembers'] as num?)?.toInt() ?? 0,
@@ -338,6 +406,9 @@ class DashboardStats {
       dailyExpenses: dailyExpenses.toDouble(),
       gymExpiryDate: json['gymExpiryDate'] as String?,
       gymStatus: json['gymStatus'] as String?,
+      onboardingStatus: rawOnboarding is Map<String, dynamic>
+          ? OnboardingStatus.fromJson(rawOnboarding)
+          : null,
     );
   }
 }

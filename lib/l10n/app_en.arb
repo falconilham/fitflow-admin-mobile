@@ -23,6 +23,8 @@
   "allMenuAction": "All menu",
   "quickCheckIn": "Check-in",
   "quickMember": "Members",
+  "quickMemberships": "Membership",
+  "quickPtPackages": "PT Package",
   "quickPos": "POS",
   "quickClasses": "Classes & schedule",
   "todayAttendanceTitle": "Today's attendance",
@@ -123,5 +125,16 @@
   "ptGuideSummary": "Catalog of Personal Trainer coaching bundles sold separately from gym floor entry.",
   "ptGuideSoloGroup": "PT SESSIONS: 1-on-1 or group training session quota with configurable validity period & package pricing.",
   "ptGuideDeduction": "Sessions only deduct when booked and completed with a trainer — never deducted at the Turnstile Gate.",
-  "ptGuideCommission": "Directly linked to member PT purchases and automated trainer commission / payroll tracking."
+  "ptGuideCommission": "Directly linked to member PT purchases and automated trainer commission / payroll tracking.",
+  "onboardingSetupTitle": "Initial Setup Guide",
+  "onboardingNextStep": "RECOMMENDED NEXT STEP",
+  "onboardingProfileTitle": "Complete Gym Profile & Logo",
+  "onboardingProfileDesc": "Add your gym address and branding identity.",
+  "onboardingPackageTitle": "Create First Membership Package",
+  "onboardingPackageDesc": "Create at least 1 entry package so members can join.",
+  "onboardingMemberTitle": "Register First Member",
+  "onboardingMemberDesc": "Add or import your first gym member.",
+  "onboardingCheckInTitle": "Try First Check-in",
+  "onboardingCheckInDesc": "Test QR scan or manual check-in at the front desk.",
+  "onboardingStartAction": "Start"
 }

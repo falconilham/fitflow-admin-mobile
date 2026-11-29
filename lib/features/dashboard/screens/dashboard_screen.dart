@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
@@ -27,14 +28,34 @@ class DashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen> {
+  bool _onboardingDismissed = false;
+
   @override
   void initState() {
     super.initState();
+    _loadDismissedState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         AppUpdaterService.checkForUpdates(context);
       }
     });
+  }
+
+  Future<void> _loadDismissedState() async {
+    final prefs = await SharedPreferences.getInstance();
+    final gymId = ref.read(authProvider).valueOrNull?.activeGymId ?? 0;
+    final dismissed =
+        prefs.getBool('fitflow_onboarding_dismissed_$gymId') ?? false;
+    if (mounted) {
+      setState(() => _onboardingDismissed = dismissed);
+    }
+  }
+
+  Future<void> _dismissOnboarding() async {
+    setState(() => _onboardingDismissed = true);
+    final prefs = await SharedPreferences.getInstance();
+    final gymId = ref.read(authProvider).valueOrNull?.activeGymId ?? 0;
+    await prefs.setBool('fitflow_onboarding_dismissed_$gymId', true);
   }
 
   String _greetingText(AppLocalizations l10n, String name) {
@@ -72,40 +93,82 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           feature: feature,
         );
 
-    final quickActions = <Widget>[
-      if (allow('check_in'))
-        Expanded(
-          child: _QuickAccessTile(
-            icon: LucideIcons.qrCode,
-            label: l10n.quickCheckIn,
-            onTap: () => context.go(AppRoutes.checkin),
-          ),
-        ),
-      if (allow('members'))
-        Expanded(
-          child: _QuickAccessTile(
-            icon: LucideIcons.users,
-            label: l10n.quickMember,
-            onTap: () => context.go(AppRoutes.members),
-          ),
-        ),
-      if (allow('pos'))
-        Expanded(
-          child: _QuickAccessTile(
-            icon: LucideIcons.monitor,
-            label: l10n.quickPos,
-            onTap: () => context.push(AppRoutes.pos),
-          ),
-        ),
-      if (allow('sessions'))
-        Expanded(
-          child: _QuickAccessTile(
-            icon: LucideIcons.calendarDays,
-            label: l10n.menuSessions,
-            onTap: () => context.push(AppRoutes.sessions),
-          ),
-        ),
-    ];
+    final onboardingStatus = statsAsync.valueOrNull?.onboardingStatus;
+    final ptPackagesEnabled = allow('pt_packages');
+    final needsOnboardingQuickAccess = onboardingStatus != null &&
+        allow('memberships') &&
+        (!onboardingStatus.hasPackage ||
+            (ptPackagesEnabled && !onboardingStatus.hasPtPackage));
+
+    final quickActions = needsOnboardingQuickAccess
+        ? <Widget>[
+            if (allow('memberships'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.layers,
+                  label: l10n.quickMemberships,
+                  onTap: () => context.push(AppRoutes.memberships),
+                ),
+              ),
+            if (allow('members'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.users,
+                  label: l10n.quickMember,
+                  onTap: () => context.go(AppRoutes.members),
+                ),
+              ),
+            if (ptPackagesEnabled)
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.userCheck,
+                  label: l10n.quickPtPackages,
+                  onTap: () => context.push(AppRoutes.ptPackages),
+                ),
+              ),
+            if (allow('sessions'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.calendarDays,
+                  label: l10n.menuSessions,
+                  onTap: () => context.push(AppRoutes.sessions),
+                ),
+              ),
+          ]
+        : <Widget>[
+            if (allow('check_in'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.qrCode,
+                  label: l10n.quickCheckIn,
+                  onTap: () => context.go(AppRoutes.checkin),
+                ),
+              ),
+            if (allow('members'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.users,
+                  label: l10n.quickMember,
+                  onTap: () => context.go(AppRoutes.members),
+                ),
+              ),
+            if (allow('pos'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.monitor,
+                  label: l10n.quickPos,
+                  onTap: () => context.push(AppRoutes.pos),
+                ),
+              ),
+            if (allow('sessions'))
+              Expanded(
+                child: _QuickAccessTile(
+                  icon: LucideIcons.calendarDays,
+                  label: l10n.menuSessions,
+                  onTap: () => context.push(AppRoutes.sessions),
+                ),
+              ),
+          ];
 
     ref.listen(myGymsProvider, (_, next) {
       next.whenData((gyms) {
@@ -195,6 +258,28 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ],
                   ),
                   const SizedBox(height: 20),
+
+                  // ── Onboarding Setup Banner (Owner, core steps incomplete) ──
+                  statsAsync.maybeWhen(
+                    data: (s) {
+                      final ob = s.onboardingStatus;
+                      if (_onboardingDismissed ||
+                          admin == null ||
+                          !admin.isOwner ||
+                          ob == null ||
+                          ob.isCoreCompleted) {
+                        return const SizedBox.shrink();
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 18),
+                        child: _MobileOnboardingCard(
+                          status: ob,
+                          onDismiss: _dismissOnboarding,
+                        ),
+                      );
+                    },
+                    orElse: () => const SizedBox.shrink(),
+                  ),
 
                   // ── Primary KPI Row ──────────────────────────────────────
                   statsAsync.when(
@@ -760,6 +845,194 @@ class _ErrorBanner extends StatelessWidget {
             child: Text(
               message,
               style: GoogleFonts.figtree(color: AppColors.error, fontSize: 13),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MobileOnboardingCard extends StatelessWidget {
+  const _MobileOnboardingCard({
+    required this.status,
+    required this.onDismiss,
+  });
+
+  final OnboardingStatus status;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final progress = status.coreTotalSteps > 0
+        ? (status.coreCompletedSteps / status.coreTotalSteps).clamp(0.0, 1.0)
+        : 0.0;
+
+    late final String stepTitle;
+    late final String stepDesc;
+    late final String targetRoute;
+    late final bool useGo;
+
+    if (status.requireProfile && !status.hasProfile) {
+      stepTitle = l10n.onboardingProfileTitle;
+      stepDesc = l10n.onboardingProfileDesc;
+      targetRoute = AppRoutes.gymSettings;
+      useGo = false;
+    } else if (!status.hasPackage) {
+      stepTitle = l10n.onboardingPackageTitle;
+      stepDesc = l10n.onboardingPackageDesc;
+      targetRoute = AppRoutes.memberships;
+      useGo = false;
+    } else if (!status.hasMember) {
+      stepTitle = l10n.onboardingMemberTitle;
+      stepDesc = l10n.onboardingMemberDesc;
+      targetRoute = AppRoutes.members;
+      useGo = true;
+    } else {
+      stepTitle = l10n.onboardingCheckInTitle;
+      stepDesc = l10n.onboardingCheckInDesc;
+      targetRoute = AppRoutes.checkin;
+      useGo = true;
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.accent.withAlpha(75)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(LucideIcons.sparkles, size: 17, color: AppColors.accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.onboardingSetupTitle,
+                  style: GoogleFonts.figtree(
+                    color: AppColors.textPrimary,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.accentPill,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  '${status.coreCompletedSteps}/${status.coreTotalSteps}',
+                  style: GoogleFonts.figtree(
+                    color: AppColors.accent,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              InkWell(
+                onTap: onDismiss,
+                borderRadius: BorderRadius.circular(8),
+                child: const Padding(
+                  padding: EdgeInsets.all(4),
+                  child: Icon(
+                    LucideIcons.x,
+                    size: 16,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 5,
+              backgroundColor: AppColors.iconSurface,
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.iconSurface,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.borderSubtle),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.onboardingNextStep,
+                        style: GoogleFonts.figtree(
+                          color: AppColors.accent,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.4,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        stepTitle,
+                        style: GoogleFonts.figtree(
+                          color: AppColors.textPrimary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        stepDesc,
+                        style: GoogleFonts.figtree(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                InkWell(
+                  onTap: () {
+                    if (useGo) {
+                      context.go(targetRoute);
+                    } else {
+                      context.push(targetRoute);
+                    }
+                  },
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.accent,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      l10n.onboardingStartAction,
+                      style: GoogleFonts.figtree(
+                        color: AppColors.background,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

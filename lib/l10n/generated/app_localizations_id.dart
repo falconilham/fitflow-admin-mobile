@@ -88,6 +88,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get quickMember => 'Member';
 
   @override
+  String get quickMemberships => 'Paket Gym';
+
+  @override
+  String get quickPtPackages => 'Paket PT';
+
+  @override
   String get quickPos => 'POS';
 
   @override
@@ -408,4 +414,41 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get ptGuideCommission =>
       'Terhubung langsung ke pembelian PT Member serta perhitungan laporan komisi & Payroll Trainer.';
+
+  @override
+  String get onboardingSetupTitle => 'Panduan Setup Awal';
+
+  @override
+  String get onboardingNextStep => 'LANGKAH BERIKUTNYA';
+
+  @override
+  String get onboardingProfileTitle => 'Lengkapi Profil & Logo Gym';
+
+  @override
+  String get onboardingProfileDesc =>
+      'Tambahkan alamat dan identitas gym Anda.';
+
+  @override
+  String get onboardingPackageTitle => 'Buat Paket Membership Pertama';
+
+  @override
+  String get onboardingPackageDesc =>
+      'Buat minimal 1 paket kunjungan agar member bisa mendaftar.';
+
+  @override
+  String get onboardingMemberTitle => 'Daftarkan Member Pertama';
+
+  @override
+  String get onboardingMemberDesc =>
+      'Tambahkan atau import data member pertama Anda.';
+
+  @override
+  String get onboardingCheckInTitle => 'Coba Check-in Pertama';
+
+  @override
+  String get onboardingCheckInDesc =>
+      'Uji scan QR atau check-in manual di meja resepsionis.';
+
+  @override
+  String get onboardingStartAction => 'Mulai';
 }

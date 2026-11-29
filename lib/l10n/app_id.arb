@@ -57,6 +57,8 @@
   "allMenuAction": "Semua menu",
   "quickCheckIn": "Check-in",
   "quickMember": "Member",
+  "quickMemberships": "Paket Gym",
+  "quickPtPackages": "Paket PT",
   "quickPos": "POS",
   "quickClasses": "Kelas & jadwal",
   "todayAttendanceTitle": "Kehadiran hari ini",
@@ -178,5 +180,16 @@
   "ptGuideSummary": "Katalog paket sesi latihan tatap muka bersama Personal Trainer, terpisah dari tiket masuk gym.",
   "ptGuideSoloGroup": "PT SESSIONS: Kuota bimbingan bersama Personal Trainer dengan batas masa berlaku & harga paket.",
   "ptGuideDeduction": "Kuota hanya berkurang saat sesi latihan dijadwalkan & diselesaikan — tidak pernah berkurang di Turnstile Gate.",
-  "ptGuideCommission": "Terhubung langsung ke pembelian PT Member serta perhitungan laporan komisi & Payroll Trainer."
+  "ptGuideCommission": "Terhubung langsung ke pembelian PT Member serta perhitungan laporan komisi & Payroll Trainer.",
+  "onboardingSetupTitle": "Panduan Setup Awal",
+  "onboardingNextStep": "LANGKAH BERIKUTNYA",
+  "onboardingProfileTitle": "Lengkapi Profil & Logo Gym",
+  "onboardingProfileDesc": "Tambahkan alamat dan identitas gym Anda.",
+  "onboardingPackageTitle": "Buat Paket Membership Pertama",
+  "onboardingPackageDesc": "Buat minimal 1 paket kunjungan agar member bisa mendaftar.",
+  "onboardingMemberTitle": "Daftarkan Member Pertama",
+  "onboardingMemberDesc": "Tambahkan atau import data member pertama Anda.",
+  "onboardingCheckInTitle": "Coba Check-in Pertama",
+  "onboardingCheckInDesc": "Uji scan QR atau check-in manual di meja resepsionis.",
+  "onboardingStartAction": "Mulai"
 }

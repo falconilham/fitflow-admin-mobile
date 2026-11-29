@@ -88,6 +88,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickMember => 'Members';
 
   @override
+  String get quickMemberships => 'Membership';
+
+  @override
+  String get quickPtPackages => 'PT Package';
+
+  @override
   String get quickPos => 'POS';
 
   @override
@@ -406,4 +412,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ptGuideCommission =>
       'Directly linked to member PT purchases and automated trainer commission / payroll tracking.';
+
+  @override
+  String get onboardingSetupTitle => 'Initial Setup Guide';
+
+  @override
+  String get onboardingNextStep => 'RECOMMENDED NEXT STEP';
+
+  @override
+  String get onboardingProfileTitle => 'Complete Gym Profile & Logo';
+
+  @override
+  String get onboardingProfileDesc =>
+      'Add your gym address and branding identity.';
+
+  @override
+  String get onboardingPackageTitle => 'Create First Membership Package';
+
+  @override
+  String get onboardingPackageDesc =>
+      'Create at least 1 entry package so members can join.';
+
+  @override
+  String get onboardingMemberTitle => 'Register First Member';
+
+  @override
+  String get onboardingMemberDesc => 'Add or import your first gym member.';
+
+  @override
+  String get onboardingCheckInTitle => 'Try First Check-in';
+
+  @override
+  String get onboardingCheckInDesc =>
+      'Test QR scan or manual check-in at the front desk.';
+
+  @override
+  String get onboardingStartAction => 'Start';
 }

@@ -236,6 +236,18 @@ abstract class AppLocalizations {
   /// **'Member'**
   String get quickMember;
 
+  /// No description provided for @quickMemberships.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket Gym'**
+  String get quickMemberships;
+
+  /// No description provided for @quickPtPackages.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket PT'**
+  String get quickPtPackages;
+
   /// No description provided for @quickPos.
   ///
   /// In id, this message translates to:
@@ -841,6 +853,72 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Terhubung langsung ke pembelian PT Member serta perhitungan laporan komisi & Payroll Trainer.'**
   String get ptGuideCommission;
+
+  /// No description provided for @onboardingSetupTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan Setup Awal'**
+  String get onboardingSetupTitle;
+
+  /// No description provided for @onboardingNextStep.
+  ///
+  /// In id, this message translates to:
+  /// **'LANGKAH BERIKUTNYA'**
+  String get onboardingNextStep;
+
+  /// No description provided for @onboardingProfileTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Lengkapi Profil & Logo Gym'**
+  String get onboardingProfileTitle;
+
+  /// No description provided for @onboardingProfileDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambahkan alamat dan identitas gym Anda.'**
+  String get onboardingProfileDesc;
+
+  /// No description provided for @onboardingPackageTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Paket Membership Pertama'**
+  String get onboardingPackageTitle;
+
+  /// No description provided for @onboardingPackageDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat minimal 1 paket kunjungan agar member bisa mendaftar.'**
+  String get onboardingPackageDesc;
+
+  /// No description provided for @onboardingMemberTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftarkan Member Pertama'**
+  String get onboardingMemberTitle;
+
+  /// No description provided for @onboardingMemberDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambahkan atau import data member pertama Anda.'**
+  String get onboardingMemberDesc;
+
+  /// No description provided for @onboardingCheckInTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba Check-in Pertama'**
+  String get onboardingCheckInTitle;
+
+  /// No description provided for @onboardingCheckInDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Uji scan QR atau check-in manual di meja resepsionis.'**
+  String get onboardingCheckInDesc;
+
+  /// No description provided for @onboardingStartAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai'**
+  String get onboardingStartAction;
 }
 
 class _AppLocalizationsDelegate
