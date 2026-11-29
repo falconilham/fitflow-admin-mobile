@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @menuSessions.
   ///
   /// In id, this message translates to:
-  /// **'Sesi Training'**
+  /// **'Sesi PT'**
   String get menuSessions;
 
   /// No description provided for @menuClasses.

@@ -171,7 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuCheckIn => 'Check In';
 
   @override
-  String get menuSessions => 'Training Sessions';
+  String get menuSessions => 'PT Sessions';
 
   @override
   String get menuClasses => 'Group Classes';

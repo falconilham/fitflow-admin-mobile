@@ -172,7 +172,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get menuCheckIn => 'Check In';
 
   @override
-  String get menuSessions => 'Sesi Training';
+  String get menuSessions => 'Sesi PT';
 
   @override
   String get menuClasses => 'Kelas Grup';
