@@ -280,6 +280,19 @@ class AccessControl {
 
     return true;
   }
+
+  static bool hasPtFeature(List<String>? gymFeatures) {
+    if (gymFeatures == null) return false;
+    return gymFeatures.any((f) {
+      final lower = f.toLowerCase();
+      return lower == 'pt_packages' || lower == 'sessions';
+    });
+  }
+
+  static bool hasSessionPackagesFeature(List<String>? gymFeatures) {
+    if (gymFeatures == null) return false;
+    return gymFeatures.any((f) => f.toLowerCase() == 'session_packages');
+  }
 }
 
 class OnboardingStatus {
@@ -482,6 +495,8 @@ class Member {
   final String? packageType;
   final bool checkedInToday;
   final bool isInsideGym;
+  final List<PackageIncludedAddOn> packageAddOns;
+  final List<Map<String, dynamic>> activeRentals;
 
   Member({
     required this.id,
@@ -517,6 +532,8 @@ class Member {
     this.packageType,
     this.checkedInToday = false,
     this.isInsideGym = false,
+    this.packageAddOns = const [],
+    this.activeRentals = const [],
   });
 
   bool get isArchived => status.toLowerCase() == 'deleted';
@@ -581,6 +598,16 @@ class Member {
       packageType: json['packageType'] as String? ?? (json['MembershipPackage']?['type'] as String?),
       checkedInToday: json['checkedInToday'] as bool? ?? false,
       isInsideGym: json['isInsideGym'] as bool? ?? false,
+      packageAddOns: ((json['packageAddOns'] as List?) ??
+              (json['MembershipPackage']?['includedAddOns'] as List?) ??
+              const [])
+          .whereType<Map>()
+          .map((e) => PackageIncludedAddOn.fromJson(Map<String, dynamic>.from(e)))
+          .toList(),
+      activeRentals: ((json['activeRentals'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList(),
     );
   }
 }
@@ -704,11 +731,59 @@ class InvestorReport {
   }
 }
 
+class PackageIncludedAddOn {
+  final int id;
+  final int addOnId;
+  final String name;
+  final String icon;
+  final String type;
+  final int price;
+  final String pricingMode; // 'FREE' | 'DISCOUNTED'
+  final int? discountedPrice;
+
+  const PackageIncludedAddOn({
+    this.id = 0,
+    required this.addOnId,
+    this.name = '',
+    this.icon = 'Footprints',
+    this.type = 'RENTAL',
+    this.price = 0,
+    this.pricingMode = 'FREE',
+    this.discountedPrice,
+  });
+
+  factory PackageIncludedAddOn.fromJson(Map<String, dynamic> json) {
+    final nested = json['AddOnService'] is Map
+        ? Map<String, dynamic>.from(json['AddOnService'] as Map)
+        : null;
+    return PackageIncludedAddOn(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      addOnId: (json['addOnId'] as num?)?.toInt() ?? (json['id'] as num?)?.toInt() ?? 0,
+      name: json['name'] as String? ?? nested?['name'] as String? ?? '',
+      icon: json['icon'] as String? ?? nested?['icon'] as String? ?? 'Footprints',
+      type: json['type'] as String? ?? nested?['type'] as String? ?? 'RENTAL',
+      price: (json['price'] as num?)?.toInt() ?? (nested?['price'] as num?)?.toInt() ?? 0,
+      pricingMode: json['pricingMode'] as String? ?? 'FREE',
+      discountedPrice: (json['discountedPrice'] as num?)?.toInt(),
+    );
+  }
+
+  Map<String, dynamic> toPayloadJson() {
+    return {
+      'addOnId': addOnId,
+      'pricingMode': pricingMode,
+      if (pricingMode == 'DISCOUNTED' && discountedPrice != null)
+        'discountedPrice': discountedPrice,
+    };
+  }
+}
+
 class MembershipPackage {
   final int id;
   final String name;
   final int durationMonths;
   final int price;
+  final int? originalPrice;
   final String? type;
   final String? description;
   final bool hasRegistrationFee;
@@ -717,13 +792,24 @@ class MembershipPackage {
   final bool isActive;
   final int memberCapacity;
   final int bonusPtSessions;
+  final int bonusDays;
   final String? registrationFeeMode;
+  final String applicableTo;
+  final String groupPartnerType;
+  final bool allowAddonMembers;
+  final int? addonPricePerMember;
+  final int? campaignQuota;
+  final int overstayTolerance;
+  final int overstayFee;
+  final int overstayInterval;
+  final List<PackageIncludedAddOn> includedAddOns;
 
   MembershipPackage({
     required this.id,
     required this.name,
     required this.durationMonths,
     required this.price,
+    this.originalPrice,
     this.type,
     this.description,
     this.hasRegistrationFee = true,
@@ -732,27 +818,63 @@ class MembershipPackage {
     this.isActive = true,
     this.memberCapacity = 1,
     this.bonusPtSessions = 0,
+    this.bonusDays = 0,
     this.registrationFeeMode = 'PER_PERSON',
+    this.applicableTo = 'ALL',
+    this.groupPartnerType = 'ANY',
+    this.allowAddonMembers = false,
+    this.addonPricePerMember,
+    this.campaignQuota,
+    this.overstayTolerance = 0,
+    this.overstayFee = 0,
+    this.overstayInterval = 30,
+    this.includedAddOns = const [],
   });
 
   bool get isGroupPackage => memberCapacity > 1;
   bool get hasPtSessions => type == 'PT' || bonusPtSessions > 0;
+  bool hasPtSessionsFor(bool ptEnabled) =>
+      ptEnabled && (type == 'PT' || bonusPtSessions > 0);
 
   factory MembershipPackage.fromJson(Map<String, dynamic> json) {
+    final rawAddOns = (json['includedAddOns'] as List?) ??
+        (json['PackageAddOns'] as List?) ??
+        const [];
     return MembershipPackage(
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name'] as String? ?? '',
       durationMonths: (json['durationMonths'] as num?)?.toInt() ?? 1,
       price: (json['price'] as num?)?.toInt() ?? 0,
+      originalPrice: (json['originalPrice'] as num?)?.toInt(),
       type: json['type'] as String?,
       description: json['description'] as String?,
       hasRegistrationFee: json['hasRegistrationFee'] as bool? ?? true,
       totalSessions: (json['totalSessions'] as num?)?.toInt(),
-      sessionDuration: (json['sessionDuration'] as num?)?.toInt(),
+      sessionDuration:
+          (json['sessionDuration'] as num?)?.toInt() ??
+          (json['defaultDuration'] as num?)?.toInt(),
       isActive: json['isActive'] as bool? ?? true,
       memberCapacity: (json['memberCapacity'] as num?)?.toInt() ?? 1,
       bonusPtSessions: (json['bonusPtSessions'] as num?)?.toInt() ?? 0,
-      registrationFeeMode: json['registrationFeeMode'] as String? ?? 'PER_PERSON',
+      bonusDays: (json['bonusDays'] as num?)?.toInt() ?? 0,
+      registrationFeeMode:
+          json['registrationFeeMode'] as String? ?? 'PER_PERSON',
+      applicableTo: json['applicableTo'] as String? ?? 'ALL',
+      groupPartnerType: json['groupPartnerType'] as String? ?? 'ANY',
+      allowAddonMembers: json['allowAddonMembers'] as bool? ?? false,
+      addonPricePerMember: (json['addonPricePerMember'] as num?)?.toInt(),
+      campaignQuota: (json['campaignQuota'] as num?)?.toInt(),
+      overstayTolerance: (json['overstayTolerance'] as num?)?.toInt() ?? 0,
+      overstayFee: (json['overstayFee'] as num?)?.toInt() ?? 0,
+      overstayInterval: (json['overstayInterval'] as num?)?.toInt() ?? 30,
+      includedAddOns: rawAddOns
+          .whereType<Map>()
+          .map(
+            (e) => PackageIncludedAddOn.fromJson(
+              Map<String, dynamic>.from(e),
+            ),
+          )
+          .toList(),
     );
   }
 }

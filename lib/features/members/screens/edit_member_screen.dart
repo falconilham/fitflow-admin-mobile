@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/api_repository.dart';
 import '../../../features/auth/providers/auth_provider.dart';
+import '../../../features/dashboard/providers/dashboard_providers.dart';
 import '../../../data/models/models.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/error_handler.dart';
+import '../../../shared/utils/format.dart';
 import 'member_detail_screen.dart';
 
 class EditMemberScreen extends ConsumerStatefulWidget {
@@ -105,8 +109,13 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final lang = Localizations.localeOf(context).languageCode;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal memuat data: ${ErrorHandler.parse(e)}'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberLoadError(ErrorHandler.parse(e, languageCode: lang))),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
@@ -123,8 +132,13 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       _memberIdCtrl.text = id;
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final lang = Localizations.localeOf(context).languageCode;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal generate ID: ${ErrorHandler.parse(e)}'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberGenerateIdError(ErrorHandler.parse(e, languageCode: lang))),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
@@ -150,14 +164,19 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal mengambil gambar: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberPickImageError('$e')),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     }
   }
 
   void _showPhotoSourceBottomSheet() {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.surface,
@@ -170,7 +189,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.camera_alt_rounded, color: AppColors.accent),
-              title: const Text('Kamera', style: TextStyle(color: AppColors.textPrimary)),
+              title: Text(l10n.commonCamera, style: const TextStyle(color: AppColors.textPrimary)),
               onTap: () {
                 Navigator.pop(context);
                 _pickImage(ImageSource.camera);
@@ -178,7 +197,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_rounded, color: AppColors.accent),
-              title: const Text('Galeri', style: TextStyle(color: AppColors.textPrimary)),
+              title: Text(l10n.commonGallery, style: const TextStyle(color: AppColors.textPrimary)),
               onTap: () {
                 Navigator.pop(context);
                 _pickImage(ImageSource.gallery);
@@ -191,20 +210,22 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_settings.requireMemberId && _memberIdCtrl.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Member ID wajib diisi')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.memberIdRequired)));
       return;
     }
     if (_changePasswordMode && _passwordCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password baru wajib diisi'), backgroundColor: AppColors.error),
+        SnackBar(content: Text(l10n.memberPasswordRequired), backgroundColor: AppColors.error),
       );
       return;
     }
     if (_extendMode && _selectedPackageId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pilih paket untuk perpanjangan'), backgroundColor: AppColors.error),
+        SnackBar(content: Text(l10n.memberSelectPackageToExtend), backgroundColor: AppColors.error),
       );
       return;
     }
@@ -247,14 +268,17 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       if (mounted) {
         ref.invalidate(memberDetailProvider(widget.memberId));
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Data member berhasil diperbarui'), backgroundColor: AppColors.success),
+          SnackBar(content: Text(l10n.memberUpdatedSuccess), backgroundColor: AppColors.success),
         );
         context.pop();
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(ErrorHandler.parse(e)), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(ErrorHandler.parse(e, languageCode: lang)),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
@@ -264,19 +288,31 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (_fetching) {
       return const Scaffold(
         backgroundColor: AppColors.background,
         body: Center(child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2)),
       );
     }
+
+    final authState = ref.watch(authProvider).valueOrNull;
+    final gyms = ref.watch(myGymsProvider).valueOrNull ?? const <GymSimple>[];
+    final features = AccessControl.resolveActiveFeatures(
+      admin: authState?.admin,
+      gyms: gyms,
+      activeGymId: authState?.activeGymId,
+    );
+    final hasPtFeature = AccessControl.hasPtFeature(features);
+
     final emailRequired = _settings.mandatoryContact == 'email';
     final phoneRequired = _settings.mandatoryContact == 'phone';
+    final m = _member;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Edit Member'),
+        title: Text(l10n.memberEditTitle),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -291,15 +327,15 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'INFORMASI MEMBER',
-                    style: TextStyle(
+                  Text(
+                    l10n.memberInfoSection.toUpperCase(),
+                    style: const TextStyle(
                       color: AppColors.textMuted,
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -308,23 +344,23 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  _label('Nama Lengkap *'),
+                  _label(l10n.memberFullNameLabel),
                   TextFormField(
                     controller: _nameCtrl,
                     style: const TextStyle(color: AppColors.textPrimary),
-                    validator: (v) => v!.isEmpty ? 'Nama wajib diisi' : null,
-                    decoration: const InputDecoration(hintText: 'John Doe'),
+                    validator: (v) => v!.isEmpty ? l10n.memberNameRequired : null,
+                    decoration: InputDecoration(hintText: l10n.memberFullNameHint),
                   ),
                   const SizedBox(height: 14),
 
-                  _label('Member ID${_settings.requireMemberId ? ' *' : ' (Opsional)'}'),
+                  _label('${l10n.memberIdLabel}${_settings.requireMemberId ? ' *' : ' (${l10n.commonOptional})'}'),
                   Row(
                     children: [
                       Expanded(
                         child: TextFormField(
                           controller: _memberIdCtrl,
                           style: const TextStyle(color: AppColors.textPrimary),
-                          decoration: const InputDecoration(hintText: 'e.g. MEM-001'),
+                          decoration: InputDecoration(hintText: l10n.memberIdHint),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -336,17 +372,17 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                                 height: 16,
                                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                               )
-                            : const Text('Auto'),
+                            : Text(l10n.commonAuto),
                       ),
                     ],
                   ),
                   const SizedBox(height: 14),
 
-                  _label('RFID Card UID (Opsional / Gate Access)'),
+                  _label(l10n.memberRfidLabel),
                   TextFormField(
                     controller: _rfidCtrl,
                     style: const TextStyle(color: AppColors.textPrimary),
-                    decoration: const InputDecoration(hintText: 'Tap kartu RFID atau masukkan UID'),
+                    decoration: InputDecoration(hintText: l10n.memberRfidHint),
                   ),
                   const SizedBox(height: 14),
 
@@ -367,10 +403,10 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                           });
                         },
                       ),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Gunakan Kontak Member Lain (Shared Phone & Email)',
-                          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                          l10n.memberSharedContactLabel,
+                          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                         ),
                       ),
                     ],
@@ -378,16 +414,16 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   const SizedBox(height: 14),
 
                   if (_isSharedPhone) ...[
-                    _label('Pilih Member Referensi *'),
+                    _label(l10n.memberRefMemberLabel),
                     Autocomplete<Member>(
                       initialValue: TextEditingValue(
-                        text: _referenceMemberId != null && _allMembers.any((m) => m.id == _referenceMemberId)
-                            ? _allMembers.firstWhere((m) => m.id == _referenceMemberId).name
+                        text: _referenceMemberId != null && _allMembers.any((item) => item.id == _referenceMemberId)
+                            ? _allMembers.firstWhere((item) => item.id == _referenceMemberId).name
                             : '',
                       ),
-                      displayStringForOption: (Member option) => '${option.name} (${option.phone ?? "No Phone"})',
+                      displayStringForOption: (Member option) => '${option.name} (${option.phone ?? l10n.memberNoPhone})',
                       optionsBuilder: (TextEditingValue textEditingValue) {
-                        final list = _allMembers.where((m) => m.id != widget.memberId);
+                        final list = _allMembers.where((item) => item.id != widget.memberId);
                         if (textEditingValue.text.isEmpty) {
                           return list;
                         }
@@ -434,7 +470,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            option.phone ?? 'No Phone',
+                                            option.phone ?? l10n.memberNoPhone,
                                             style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
                                           ),
                                         ],
@@ -452,49 +488,53 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                           controller: textEditingController,
                           focusNode: focusNode,
                           style: const TextStyle(color: AppColors.textPrimary),
-                          decoration: const InputDecoration(
-                            hintText: 'Cari nama atau no. HP member...',
+                          decoration: InputDecoration(
+                            hintText: l10n.memberRefMemberHint,
                           ),
-                          validator: (v) => _isSharedPhone && _referenceMemberId == null ? 'Pilih member referensi' : null,
+                          validator: (v) => _isSharedPhone && _referenceMemberId == null ? l10n.memberRefMemberRequired : null,
                         );
                       },
                     ),
                     const SizedBox(height: 14),
                   ],
 
-                  _label('Email${emailRequired ? ' *' : ' (Opsional)'}'),
+                  _label('${l10n.memberEmailLabel}${emailRequired ? ' *' : ' (${l10n.commonOptional})'}'),
                   TextFormField(
                     controller: _emailCtrl,
                     keyboardType: TextInputType.emailAddress,
                     style: const TextStyle(color: AppColors.textPrimary),
                     readOnly: _isSharedPhone,
-                    validator: emailRequired && !_isSharedPhone ? (v) => v!.isEmpty ? 'Email wajib diisi' : null : null,
-                    decoration: InputDecoration(hintText: emailRequired ? 'john@email.com' : 'Email (Opsional)'),
+                    validator: emailRequired && !_isSharedPhone ? (v) => v!.isEmpty ? l10n.memberEmailRequired : null : null,
+                    decoration: InputDecoration(
+                      hintText: emailRequired ? 'john@email.com' : '${l10n.memberEmailLabel} (${l10n.commonOptional})',
+                    ),
                   ),
                   const SizedBox(height: 14),
 
-                  _label('No. HP${phoneRequired ? ' *' : ' (Opsional)'}'),
+                  _label('${l10n.memberPhoneLabel}${phoneRequired ? ' *' : ' (${l10n.commonOptional})'}'),
                   TextFormField(
                     controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
                     style: const TextStyle(color: AppColors.textPrimary),
                     readOnly: _isSharedPhone,
-                    validator: phoneRequired && !_isSharedPhone ? (v) => v!.isEmpty ? 'No. HP wajib diisi' : null : null,
-                    decoration: InputDecoration(hintText: phoneRequired ? '08xxxxxxxxxx' : 'No. HP (Opsional)'),
+                    validator: phoneRequired && !_isSharedPhone ? (v) => v!.isEmpty ? l10n.memberPhoneRequired : null : null,
+                    decoration: InputDecoration(
+                      hintText: phoneRequired ? '08xxxxxxxxxx' : '${l10n.memberPhoneLabel} (${l10n.commonOptional})',
+                    ),
                   ),
                   const SizedBox(height: 14),
 
-                  _label('Alamat *'),
+                  _label(l10n.memberAddressLabel),
                   TextFormField(
                     controller: _addressCtrl,
                     maxLines: 2,
                     style: const TextStyle(color: AppColors.textPrimary),
-                    validator: (v) => v!.isEmpty ? 'Alamat wajib diisi' : null,
-                    decoration: const InputDecoration(hintText: 'Alamat lengkap member...'),
+                    validator: (v) => v!.isEmpty ? l10n.memberAddressRequired : null,
+                    decoration: InputDecoration(hintText: l10n.memberAddressHint),
                   ),
                   const SizedBox(height: 14),
 
-                  _label('Foto Profil Member'),
+                  _label(l10n.memberPhotoLabel),
                   const SizedBox(height: 4),
                   Row(
                     children: [
@@ -518,7 +558,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                             ElevatedButton.icon(
                               onPressed: () => _showPhotoSourceBottomSheet(),
                               icon: const Icon(Icons.camera_alt_rounded, size: 18),
-                              label: const Text('Pilih Foto Baru'),
+                              label: Text(l10n.memberChooseNewPhoto),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.card,
                                 foregroundColor: AppColors.textPrimary,
@@ -526,9 +566,9 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              'Format JPG/PNG, Maks. 5MB',
-                              style: TextStyle(color: AppColors.textMuted, fontSize: 11),
+                            Text(
+                              l10n.memberPhotoFormatHint,
+                              style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
                             ),
                           ],
                         ),
@@ -538,14 +578,19 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                 ],
               ),
             ),
-            
+
+            if (m != null) ...[
+              const SizedBox(height: 16),
+              _buildMembershipStatusCard(l10n, m, hasPtFeature),
+            ],
+
             const SizedBox(height: 16),
             // Change Password Card
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
@@ -554,9 +599,9 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'GANTI PASSWORD',
-                        style: TextStyle(
+                      Text(
+                        l10n.memberChangePasswordSection.toUpperCase(),
+                        style: const TextStyle(
                           color: AppColors.textMuted,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -576,20 +621,20 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   ),
                   if (_changePasswordMode) ...[
                     const SizedBox(height: 10),
-                    _label('Password Baru *'),
+                    _label(l10n.memberNewPasswordLabel),
                     TextFormField(
                       controller: _passwordCtrl,
                       obscureText: true,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(
-                        hintText: 'Password baru minimal 6 karakter',
+                      decoration: InputDecoration(
+                        hintText: l10n.memberNewPasswordHint,
                       ),
                       validator: (v) {
                         if (_changePasswordMode && (v == null || v.isEmpty)) {
-                          return 'Password baru wajib diisi';
+                          return l10n.memberPasswordRequired;
                         }
                         if (_changePasswordMode && v!.length < 6) {
-                          return 'Password minimal 6 karakter';
+                          return l10n.memberPasswordMinLength;
                         }
                         return null;
                       },
@@ -605,7 +650,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
@@ -614,9 +659,9 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'PERPANJANG MEMBERSHIP',
-                        style: TextStyle(
+                      Text(
+                        l10n.memberExtendSection.toUpperCase(),
+                        style: const TextStyle(
                           color: AppColors.textMuted,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -636,7 +681,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   ),
                   if (_extendMode) ...[
                     const SizedBox(height: 14),
-                    _label('Pilih Paket Membership *'),
+                    _label(l10n.memberSelectPackageSection),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
@@ -650,7 +695,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                           dropdownColor: AppColors.surface,
                           isExpanded: true,
                           style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
-                          hint: const Text('Pilih Paket', style: TextStyle(color: AppColors.textMuted)),
+                          hint: Text(l10n.memberSelectPackageOption, style: const TextStyle(color: AppColors.textMuted)),
                           items: _packages.map((pkg) {
                             return DropdownMenuItem<int>(
                               value: pkg.id,
@@ -681,7 +726,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    _label('Metode Pembayaran *'),
+                    _label(l10n.memberPaymentMethodLabel),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
@@ -726,13 +771,197 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                       )
-                    : const Text('Simpan Perubahan'),
+                    : Text(l10n.memberSaveChangesBtn),
               ),
             ),
             const SizedBox(height: 40),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildMembershipStatusCard(
+    AppLocalizations l10n,
+    Member m,
+    bool hasPtFeature,
+  ) {
+    final status = m.displayStatus;
+    final isExpired = status == 'Expired';
+    final isSuspended = status == 'Suspended';
+
+    final Color statusBg = isSuspended
+        ? AppColors.warningPillBg
+        : isExpired
+            ? AppColors.error.withAlpha(28)
+            : AppColors.successPillBg;
+    final Color statusFg = isSuspended
+        ? AppColors.warningPillText
+        : isExpired
+            ? const Color(0xFFF87171)
+            : AppColors.successPillText;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  const Icon(LucideIcons.shieldCheck, size: 15, color: AppColors.accent),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.memberStatusCardTitle.toUpperCase(),
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ],
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: statusBg,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  status,
+                  style: TextStyle(
+                    color: statusFg,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _statusRow(
+            l10n.memberPackageLabel,
+            m.packageName ?? '-',
+            valueColor: AppColors.textPrimary,
+          ),
+          const SizedBox(height: 6),
+          _statusRow(
+            l10n.memberValidUntilLabel,
+            formatDate(m.endDate),
+            valueColor: isExpired ? AppColors.warning : AppColors.accent,
+          ),
+          if (m.packageType == 'SESSION' || m.hasVisitPackage || (m.totalSessions ?? 0) > 0) ...[
+            const SizedBox(height: 6),
+            _statusRow(
+              l10n.memberRemainingGymSessions,
+              '${m.remainingSessions ?? 0} / ${m.totalSessions ?? 0}',
+              valueColor: AppColors.accent,
+            ),
+          ],
+          if (hasPtFeature && (m.ptSessionTotal > 0 || m.remainingPtSessions > 0)) ...[
+            const SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.memberPtSessionsLabel,
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                ),
+                Row(
+                  children: [
+                    if (m.ptSessionTotal > 0)
+                      Text(
+                        '${m.ptSessionCompleted}/${m.ptSessionTotal}',
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    if (m.remainingPtSessions > 0) ...[
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: AppColors.accentPill,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          l10n.memberPtPkgLeft(m.remainingPtSessions),
+                          style: const TextStyle(
+                            color: AppColors.accent,
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ],
+            ),
+          ],
+          if (m.packageAddOns.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            const Divider(height: 1, color: AppColors.borderSubtle),
+            const SizedBox(height: 10),
+            Text(
+              l10n.memberIncludedAddonsLabel,
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 11.5),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: m.packageAddOns.map((addon) {
+                final priceTag = addon.pricingMode == 'FREE'
+                    ? l10n.pkgFormAddonFree
+                    : formatCurrency((addon.discountedPrice ?? addon.price).toDouble());
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.accentPill,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    '${addon.name} ($priceTag)',
+                    style: const TextStyle(
+                      color: AppColors.accent,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _statusRow(String label, String value, {required Color valueColor}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12.5)),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: valueColor, fontSize: 12.5, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
     );
   }
 

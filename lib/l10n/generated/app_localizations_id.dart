@@ -451,4 +451,757 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingStartAction => 'Mulai';
+
+  @override
+  String get refocusCameraBtn => 'Fokus Ulang';
+
+  @override
+  String get tapToRefocusHint =>
+      'Ketuk layar untuk fokus ulang · jika blur tekan Fokus Ulang';
+
+  @override
+  String get cameraRefocusingLabel => 'Memfokuskan ulang kamera...';
+
+  @override
+  String get scanQrPositionHint => 'Posisikan QR Code di dalam kotak';
+
+  @override
+  String get commonSave => 'Simpan';
+
+  @override
+  String get commonCancel => 'Batal';
+
+  @override
+  String get commonDelete => 'Hapus';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonConfirm => 'Konfirmasi';
+
+  @override
+  String get commonClose => 'Tutup';
+
+  @override
+  String get commonOptional => 'Opsional';
+
+  @override
+  String get commonSaving => 'Menyimpan...';
+
+  @override
+  String get commonAuto => 'Auto';
+
+  @override
+  String get commonAll => 'Semua';
+
+  @override
+  String get commonActive => 'Aktif';
+
+  @override
+  String get commonInactive => 'Nonaktif';
+
+  @override
+  String get commonCamera => 'Kamera';
+
+  @override
+  String get commonGallery => 'Galeri';
+
+  @override
+  String get commonYes => 'Ya';
+
+  @override
+  String get pkgMobileTitle => 'Paket membership';
+
+  @override
+  String get pkgMobileSubtitle => 'Kelola paket, harga, dan akses gym.';
+
+  @override
+  String get pkgGuidePill => 'Panduan';
+
+  @override
+  String get pkgAddBtn => 'Tambah paket';
+
+  @override
+  String get pkgSearchPlaceholder => 'Cari nama atau tipe paket...';
+
+  @override
+  String pkgFilterAllCount(int count) {
+    return 'Semua · $count';
+  }
+
+  @override
+  String pkgFilterActiveCount(int count) {
+    return 'Aktif · $count';
+  }
+
+  @override
+  String pkgFilterInactiveCount(int count) {
+    return 'Nonaktif · $count';
+  }
+
+  @override
+  String pkgCountLabel(int count) {
+    return '$count paket membership';
+  }
+
+  @override
+  String get pkgEmptyTitle => 'Belum ada paket membership';
+
+  @override
+  String get pkgEmptyFiltered => 'Tidak ada paket yang cocok dengan pencarian.';
+
+  @override
+  String get pkgEmptyActive => 'Tidak ada paket aktif yang cocok.';
+
+  @override
+  String get pkgEmptyInactive => 'Tidak ada paket nonaktif yang cocok.';
+
+  @override
+  String get pkgSortNewest => 'Terbaru';
+
+  @override
+  String get pkgSortOldest => 'Terlama';
+
+  @override
+  String get pkgSortNameAsc => 'Nama A–Z';
+
+  @override
+  String get pkgSortPriceAsc => 'Harga Terendah';
+
+  @override
+  String get pkgSortPriceDesc => 'Harga Tertinggi';
+
+  @override
+  String get pkgUnitMonthSingular => 'Bulan';
+
+  @override
+  String get pkgUnitMonthPlural => 'Bulan';
+
+  @override
+  String get pkgUnitWeekSingular => 'Minggu';
+
+  @override
+  String get pkgUnitWeekPlural => 'Minggu';
+
+  @override
+  String get pkgUnitSessionsShort => 'sesi';
+
+  @override
+  String get pkgUnitMinShort => 'mnt';
+
+  @override
+  String get pkgPerVisitDaily => 'Per Kunjungan / Harian';
+
+  @override
+  String pkgDiscountOff(int percent) {
+    return '$percent% OFF';
+  }
+
+  @override
+  String get pkgBadgeNewOnly => 'Khusus Member Baru';
+
+  @override
+  String get pkgBadgeExistingOnly => 'Khusus Member Lama';
+
+  @override
+  String get pkgNoAdminFee => 'Tanpa Biaya Admin';
+
+  @override
+  String get pkgAdminFeeOnce => 'Biaya Admin 1x/Paket';
+
+  @override
+  String pkgBonusPtBadge(int count) {
+    return '+$count Sesi PT';
+  }
+
+  @override
+  String pkgBonusDaysBadge(int count) {
+    return '+$count Hari Ekstra';
+  }
+
+  @override
+  String pkgCapacityBadge(int count) {
+    return '$count Orang / Paket';
+  }
+
+  @override
+  String get pkgExtraMemberBadge => 'Ekstra Anggota';
+
+  @override
+  String pkgQuotaBadge(int count) {
+    return 'Kuota: $count';
+  }
+
+  @override
+  String get pkgToggleActiveSuccess => 'Paket diaktifkan';
+
+  @override
+  String get pkgToggleInactiveSuccess => 'Paket dinonaktifkan';
+
+  @override
+  String get pkgCreatedSuccess => 'Paket berhasil dibuat';
+
+  @override
+  String get pkgUpdatedSuccess => 'Paket berhasil diperbarui';
+
+  @override
+  String get pkgDeletedSuccess => 'Paket berhasil dihapus';
+
+  @override
+  String get pkgDeleteTitle => 'Hapus Paket?';
+
+  @override
+  String pkgDeleteDesc(String name) {
+    return 'Paket \"$name\" akan dihapus dari katalog. Member yang sudah aktif tetap dapat menggunakannya.';
+  }
+
+  @override
+  String get pkgFormAddTitle => 'Tambah paket';
+
+  @override
+  String get pkgFormEditTitle => 'Edit paket';
+
+  @override
+  String get pkgFormBadgeNew => 'BARU';
+
+  @override
+  String get pkgFormBadgeEdit => 'EDIT';
+
+  @override
+  String get pkgFormAddSubtitle =>
+      'Buat paket membership yang sesuai kebutuhan gym.';
+
+  @override
+  String get pkgFormEditSubtitle =>
+      'Perbarui informasi, harga, dan akses paket.';
+
+  @override
+  String get pkgFormPreviewLabel => 'PRATINJAU KARTU';
+
+  @override
+  String get pkgFormPreviewSampleName => 'Contoh Paket Membership';
+
+  @override
+  String get pkgFormInfoSection => 'Informasi paket';
+
+  @override
+  String get pkgFormNameLabel => 'Nama Paket';
+
+  @override
+  String get pkgFormNameHint => 'Misal: Gold 3 Bulan / Couple Promo';
+
+  @override
+  String get pkgFormTypeLabel => 'Tipe Paket';
+
+  @override
+  String get pkgFormTypePeriod => 'Bulanan';
+
+  @override
+  String get pkgFormTypeWeek => 'Mingguan';
+
+  @override
+  String get pkgFormTypeSession => 'Paket Sesi';
+
+  @override
+  String get pkgFormTypePerVisit => 'Per Kunjungan';
+
+  @override
+  String get pkgFormDescLabel => 'Deskripsi';
+
+  @override
+  String get pkgFormDescHint => 'Jelaskan benefit atau aturan singkat paket...';
+
+  @override
+  String get pkgFormPriceDurationSection => 'Harga & durasi';
+
+  @override
+  String get pkgFormPriceLabel => 'Harga (Rp)';
+
+  @override
+  String get pkgFormDurationLabel => 'Durasi';
+
+  @override
+  String get pkgFormValidityMonthsLabel => 'Masa Berlaku (Bulan)';
+
+  @override
+  String get pkgFormTotalSessionsLabel => 'Total Kunjungan Gym';
+
+  @override
+  String get pkgFormSessionDurationLabel => 'Durasi per Sesi (mnt)';
+
+  @override
+  String get pkgFormValidityWeekHelper =>
+      'Paket mingguan dibatasi 1 hingga 3 minggu.';
+
+  @override
+  String get pkgFormValidityMonthHelper =>
+      'Akses gym tanpa batas selama masa berlaku aktif.';
+
+  @override
+  String get pkgFormPerVisitHelper =>
+      'Paket harian berlaku 1x kunjungan di Turnstile Gate.';
+
+  @override
+  String get pkgFormOverstayToleranceLabel => 'Toleransi Overstay (mnt)';
+
+  @override
+  String get pkgFormOverstayFeeLabel => 'Denda Overstay (Rp)';
+
+  @override
+  String get pkgFormOverstayIntervalLabel => 'Interval Denda (mnt)';
+
+  @override
+  String get pkgFormApplyRegFee => 'Kenakan Biaya Registrasi?';
+
+  @override
+  String get pkgFormRegFeeModeLabel => 'Biaya Registrasi Dikenakan Ke';
+
+  @override
+  String get pkgFormRegFeePerPerson => 'Semua Orang Baru (Per Orang)';
+
+  @override
+  String get pkgFormRegFeePerPackage => '1 Orang Saja (1x Per Paket)';
+
+  @override
+  String get pkgFormRegFeePerPersonDesc =>
+      'Biaya registrasi dikalikan jumlah orang baru di paket. Member perpanjang tetap Rp 0.';
+
+  @override
+  String get pkgFormRegFeePerPackageDesc =>
+      'Biaya registrasi hanya ditagih 1x per pembelian paket, cocok untuk paket Couple/Duo.';
+
+  @override
+  String get pkgFormApplicableToLabel => 'Berlaku Untuk (Target Peserta)';
+
+  @override
+  String get pkgFormApplicableAll => 'Semua Member (Baru & Perpanjang)';
+
+  @override
+  String get pkgFormApplicableNew => 'Khusus Member Baru (Register Only)';
+
+  @override
+  String get pkgFormApplicableExisting => 'Khusus Perpanjang (Existing Only)';
+
+  @override
+  String get pkgFormPromoSection => 'Promo & Bundling (Opsional)';
+
+  @override
+  String get pkgFormOriginalPriceLabel => 'Harga Coret (Rp)';
+
+  @override
+  String get pkgFormBonusPtLabel => 'Bonus Sesi PT';
+
+  @override
+  String get pkgFormBonusDaysLabel => 'Bonus Hari Aktif';
+
+  @override
+  String get pkgFormMemberCapacityLabel => 'Kapasitas Member per Paket';
+
+  @override
+  String get pkgFormMemberCapacityHelper =>
+      'Default 1 (perorangan). Isi >1 untuk paket Couple/Bestie/Grup.';
+
+  @override
+  String get pkgFormPartnerCriteriaLabel => 'Kriteria Partner Tambahan';
+
+  @override
+  String get pkgFormPartnerAny => 'Bebas: Member Lama atau Baru';
+
+  @override
+  String get pkgFormPartnerNew => 'Wajib Orang Baru';
+
+  @override
+  String get pkgFormPartnerExisting => 'Wajib Sesama Member Lama';
+
+  @override
+  String get pkgFormAllowExtraMembers => 'Izinkan Tambah Anggota Ekstra';
+
+  @override
+  String get pkgFormExtraMemberPriceLabel => 'Harga per Anggota Ekstra (Rp)';
+
+  @override
+  String get pkgFormCampaignQuotaLabel => 'Kuota Pembeli Promo';
+
+  @override
+  String get pkgFormCampaignQuotaHint => 'Kosongkan jika tanpa batas kuota';
+
+  @override
+  String get pkgFormAddonsSection => 'Layanan Add-On & Rental';
+
+  @override
+  String get pkgFormAddonFree => 'Gratis';
+
+  @override
+  String get pkgFormAddonDiscounted => 'Harga Khusus';
+
+  @override
+  String get pkgFormAddonDiscountPriceHint => 'Harga diskon (Rp)';
+
+  @override
+  String get pkgFormStatusSection => 'Status paket';
+
+  @override
+  String get pkgFormStatusActiveDesc =>
+      'Paket ditampilkan di katalog penjualan & pendaftaran.';
+
+  @override
+  String get pkgFormStatusInactiveDesc =>
+      'Paket disembunyikan dari katalog penjualan.';
+
+  @override
+  String get pkgFormEditNotice =>
+      'Perubahan hanya berlaku untuk pendaftaran atau perpanjangan berikutnya.';
+
+  @override
+  String get pkgFormRequiredNameError => 'Nama paket wajib diisi';
+
+  @override
+  String get pkgFormWeeklyRangeError =>
+      'Paket mingguan harus antara 1 dan 3 minggu';
+
+  @override
+  String get pkgFormSaveBtn => 'Simpan paket';
+
+  @override
+  String get pkgFormSaveChangesBtn => 'Simpan perubahan';
+
+  @override
+  String get memberFilterAll => 'Semua Member';
+
+  @override
+  String get memberFilterActive => 'Aktif';
+
+  @override
+  String get memberFilterExpiring => 'Segera Habis';
+
+  @override
+  String get memberFilterSuspended => 'Ditangguhkan';
+
+  @override
+  String get memberFilterExpired => 'Kedaluwarsa';
+
+  @override
+  String get memberFilterArchived => 'Diarsipkan';
+
+  @override
+  String get memberAddTitle => 'Tambah Member';
+
+  @override
+  String get memberEditTitle => 'Edit Member';
+
+  @override
+  String get memberInfoSection => 'Informasi member';
+
+  @override
+  String get memberFullNameLabel => 'Nama Lengkap *';
+
+  @override
+  String get memberFullNameHint => 'John Doe';
+
+  @override
+  String get memberNameRequired => 'Nama wajib diisi';
+
+  @override
+  String get memberIdLabel => 'ID Member';
+
+  @override
+  String get memberIdHint => 'cth. MEM-001';
+
+  @override
+  String get memberIdRequired => 'ID Member wajib diisi';
+
+  @override
+  String get memberRfidLabel => 'RFID Card UID (Opsional / Akses Gate)';
+
+  @override
+  String get memberRfidHint => 'Tap kartu RFID atau masukkan UID';
+
+  @override
+  String get memberSharedContactLabel =>
+      'Gunakan Kontak Member Lain (Shared Phone & Email)';
+
+  @override
+  String get memberRefMemberLabel => 'Pilih Member Referensi *';
+
+  @override
+  String get memberRefMemberHint => 'Cari nama atau no. HP member...';
+
+  @override
+  String get memberRefMemberRequired => 'Pilih member referensi';
+
+  @override
+  String get memberNoPhone => 'Tanpa No. HP';
+
+  @override
+  String get memberEmailLabel => 'Email';
+
+  @override
+  String get memberEmailRequired => 'Email wajib diisi';
+
+  @override
+  String get memberPhoneLabel => 'No. HP / WhatsApp';
+
+  @override
+  String get memberPhoneRequired => 'No. HP wajib diisi';
+
+  @override
+  String get memberAddressLabel => 'Alamat *';
+
+  @override
+  String get memberAddressHint => 'Alamat lengkap member...';
+
+  @override
+  String get memberAddressRequired => 'Alamat wajib diisi';
+
+  @override
+  String get memberPhotoLabel => 'Foto Profil Member';
+
+  @override
+  String get memberChoosePhoto => 'Pilih Foto';
+
+  @override
+  String get memberChooseNewPhoto => 'Pilih Foto Baru';
+
+  @override
+  String get memberPhotoFormatHint => 'Format JPG/PNG, Maks. 5MB';
+
+  @override
+  String memberPickImageError(String error) {
+    return 'Gagal mengambil gambar: $error';
+  }
+
+  @override
+  String get memberSelectPackageSection => 'Pilih Paket Membership *';
+
+  @override
+  String get memberNoPackages => 'Belum ada paket di gym ini';
+
+  @override
+  String get memberSelectPackageError =>
+      'Pilih paket membership terlebih dahulu';
+
+  @override
+  String get memberSelectPtSection => 'Pilih Personal Trainer (Sesi PT) *';
+
+  @override
+  String memberPtPackageSummary(int count) {
+    return 'Paket ini mencakup $count Sesi Personal Trainer';
+  }
+
+  @override
+  String memberPtBonusSummary(int count) {
+    return 'Paket ini memberikan Bonus $count Sesi PT';
+  }
+
+  @override
+  String get memberPtAssignedLabel => 'Personal Trainer yang Ditugaskan *';
+
+  @override
+  String get memberPtHint => 'Pilih Trainer...';
+
+  @override
+  String get memberPtRequiredError =>
+      'Pilih Personal Trainer untuk paket sesi PT ini';
+
+  @override
+  String memberPartnerHeading(int number) {
+    return 'Partner $number';
+  }
+
+  @override
+  String memberPartnerBanner(int slot, String packageName) {
+    return 'Anggota ke-$slot dari paket $packageName';
+  }
+
+  @override
+  String get memberPartnerIdLabel => 'ID Member';
+
+  @override
+  String get memberPartnerNameLabel => 'Nama Lengkap *';
+
+  @override
+  String get memberPartnerNameHint => 'Nama lengkap partner';
+
+  @override
+  String memberPartnerNameRequired(int number) {
+    return 'Nama lengkap Partner $number wajib diisi';
+  }
+
+  @override
+  String get memberPartnerPhoneLabel => 'No. HP / WhatsApp';
+
+  @override
+  String get memberPartnerEmailLabel => 'Email';
+
+  @override
+  String get memberPartnerAddressLabel => 'Alamat';
+
+  @override
+  String get memberPartnerAddressHint => 'Alamat lengkap partner...';
+
+  @override
+  String get memberPartnerPhotoLabel => 'Foto Profil';
+
+  @override
+  String get memberChoosePartnerPhoto => 'Pilih Foto';
+
+  @override
+  String memberCapacityPeople(int count) {
+    return '$count Orang';
+  }
+
+  @override
+  String memberPtSessionsCount(int count) {
+    return '$count Sesi PT';
+  }
+
+  @override
+  String memberPtBonusCount(int count) {
+    return '+$count Bonus PT';
+  }
+
+  @override
+  String memberGymSessionsCount(int count) {
+    return '$count Kunjungan Gym';
+  }
+
+  @override
+  String memberMonthsCount(int count) {
+    return '$count bulan';
+  }
+
+  @override
+  String get memberSaveBtn => 'Simpan Member';
+
+  @override
+  String get memberSaveChangesBtn => 'Simpan Perubahan';
+
+  @override
+  String get memberAddedSuccess => 'Member berhasil ditambahkan';
+
+  @override
+  String get memberUpdatedSuccess => 'Data member berhasil diperbarui';
+
+  @override
+  String memberLoadError(String error) {
+    return 'Gagal memuat data: $error';
+  }
+
+  @override
+  String memberGenerateIdError(String error) {
+    return 'Gagal generate ID: $error';
+  }
+
+  @override
+  String get memberChangePasswordSection => 'Ubah Kata Sandi';
+
+  @override
+  String get memberNewPasswordLabel => 'Kata Sandi Baru *';
+
+  @override
+  String get memberNewPasswordHint => 'Minimal 6 karakter';
+
+  @override
+  String get memberPasswordRequired => 'Kata sandi baru wajib diisi';
+
+  @override
+  String get memberPasswordMinLength => 'Kata sandi minimal 6 karakter';
+
+  @override
+  String get memberExtendSection => 'Perpanjang Membership';
+
+  @override
+  String get memberSelectPackageOption => 'Pilih Paket';
+
+  @override
+  String get memberPaymentMethodLabel => 'Metode Pembayaran *';
+
+  @override
+  String get memberSelectPackageToExtend => 'Pilih paket untuk perpanjangan';
+
+  @override
+  String get memberStatusCardTitle => 'Status Keanggotaan';
+
+  @override
+  String get memberPackageLabel => 'Paket';
+
+  @override
+  String get memberValidUntilLabel => 'Berlaku Sampai';
+
+  @override
+  String get memberRemainingGymSessions => 'Sisa Kunjungan Gym';
+
+  @override
+  String get memberPtSessionsLabel => 'Sesi PT';
+
+  @override
+  String memberPtPkgLeft(int count) {
+    return '$count sisa paket';
+  }
+
+  @override
+  String get memberIncludedAddonsLabel => 'Layanan Add-On Termasuk';
+
+  @override
+  String get memberNoWaiverChip => 'Belum Waiver';
+
+  @override
+  String get memberParqAlertChip => 'Alert PAR-Q';
+
+  @override
+  String get memberWaiverChip => 'Waiver';
+
+  @override
+  String get memberWaiverTitle => 'Liability Waiver';
+
+  @override
+  String get memberWaiverStatusLabel => 'Status Waiver';
+
+  @override
+  String get memberWaiverSigned => 'Sudah Ditandatangani';
+
+  @override
+  String get memberWaiverUnsigned => 'Belum Ditandatangani';
+
+  @override
+  String get memberParqLabel => 'Kondisi Medis (PAR-Q)';
+
+  @override
+  String get memberParqAlert => 'Ada Riwayat Medis (Alert)';
+
+  @override
+  String get memberParqNormal => 'Tidak Ada Riwayat Khusus';
+
+  @override
+  String get memberContactLabel => 'Kontak';
+
+  @override
+  String get memberExtendTooltip => 'Perpanjang Membership';
+
+  @override
+  String get memberEditTooltip => 'Edit Member';
+
+  @override
+  String get memberWaiverTooltip => 'Lihat Surat Pernyataan / Waiver';
+
+  @override
+  String get memberRestoreTooltip => 'Pulihkan / Hapus';
+
+  @override
+  String get memberArchiveTooltip => 'Arsipkan Member';
+
+  @override
+  String get memberArchiveTitle => 'Arsipkan Member?';
+
+  @override
+  String memberArchiveDesc(String name) {
+    return 'Member $name akan dipindahkan ke arsip. Member tidak dapat check-in selama diarsipkan.';
+  }
+
+  @override
+  String get memberArchiveAction => 'Arsipkan';
+
+  @override
+  String get memberArchiveSuccess => 'Member berhasil diarsipkan';
 }

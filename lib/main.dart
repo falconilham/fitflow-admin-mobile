@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'core/providers/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'data/models/models.dart';
@@ -39,6 +40,7 @@ Future<void> main() async {
     await dotenv.load(fileName: '.env');
   }
   await initializeDateFormatting('id_ID', null);
+  await initializeDateFormatting('en_US', null);
   runApp(const ProviderScope(child: FitFlowAdminApp()));
 }
 
@@ -81,7 +83,7 @@ class FitFlowAdminApp extends ConsumerWidget {
         customSecondary: customSecondary,
       ),
       routerConfig: router,
-      locale: const Locale('id', 'ID'),
+      locale: ref.watch(appLocaleProvider),
       supportedLocales: const [
         Locale('id', 'ID'),
         Locale('en', 'US'),

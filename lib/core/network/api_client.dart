@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../constants/api_constants.dart';
+import '../providers/locale_provider.dart';
 import '../../features/auth/providers/auth_provider.dart';
 
 const _tokenKey = 'auth_token';
@@ -85,10 +86,13 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // Auth interceptor — attach token automatically
+  // Auth interceptor — attach token & active app locale automatically
   dio.interceptors.add(
     InterceptorsWrapper(
       onRequest: (options, handler) async {
+        final activeLocale = ref.read(appLocaleProvider);
+        options.headers['Accept-Language'] =
+            activeLocale.languageCode == 'en' ? 'en' : 'id';
         final token = await storage.read(key: _tokenKey);
         if (token != null && token.isNotEmpty) {
           final sealedToken = _attestAdminBearerSeal(options.path, token);

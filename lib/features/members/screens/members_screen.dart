@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/api_repository.dart';
 import '../../../features/auth/providers/auth_provider.dart';
+import '../../../features/dashboard/providers/dashboard_providers.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/error_handler.dart';
 import '../../../shared/utils/format.dart';
@@ -312,25 +313,27 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
         }
       }
     } else {
+      final l10n = AppLocalizations.of(context)!;
+      final langCode = Localizations.localeOf(context).languageCode;
       final confirm = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: AppColors.card,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text('Arsipkan Member?', style: TextStyle(color: AppColors.textPrimary)),
+          title: Text(l10n.memberArchiveTitle, style: const TextStyle(color: AppColors.textPrimary)),
           content: Text(
-            'Member ${m.name} akan dipindahkan ke arsip. Member tidak dapat check-in selama diarsipkan.',
+            l10n.memberArchiveDesc(m.name),
             style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Batal')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.commonCancel)),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.error,
                 foregroundColor: Colors.white,
               ),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Arsipkan', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(l10n.memberArchiveAction, style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -342,13 +345,13 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
         _refresh();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Member berhasil diarsipkan')),
+            SnackBar(content: Text(l10n.memberArchiveSuccess), backgroundColor: AppColors.success),
           );
         }
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(ErrorHandler.parse(e)), backgroundColor: AppColors.error),
+            SnackBar(content: Text(ErrorHandler.parse(e, languageCode: langCode)), backgroundColor: AppColors.error),
           );
         }
       }
@@ -356,6 +359,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
   }
 
   void _showWaiverDetails(Member m) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -369,7 +373,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
               size: 22,
             ),
             const SizedBox(width: 8),
-            const Text('Liability Waiver', style: TextStyle(color: AppColors.textPrimary, fontSize: 17)),
+            Text(l10n.memberWaiverTitle, style: const TextStyle(color: AppColors.textPrimary, fontSize: 17)),
           ],
         ),
         content: Column(
@@ -380,16 +384,16 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
             if (m.memberId != null)
               Text('ID: ${m.memberId}', style: const TextStyle(color: AppColors.accent, fontSize: 12)),
             const SizedBox(height: 12),
-            _infoRow('Status Waiver', m.waiverAccepted ? 'Signed (Disetujui)' : 'Belum Ditandatangani'),
-            _infoRow('Kondisi Medis (PAR-Q)', m.parqHasCondition ? 'Ada Riwayat Medis (Alert)' : 'Tidak Ada Riwayat Khusus'),
-            if (m.phone != null && m.phone!.isNotEmpty) _infoRow('Kontak', m.phone!),
+            _infoRow(l10n.memberWaiverStatusLabel, m.waiverAccepted ? l10n.memberWaiverSigned : l10n.memberWaiverUnsigned),
+            _infoRow(l10n.memberParqLabel, m.parqHasCondition ? l10n.memberParqAlert : l10n.memberParqNormal),
+            if (m.phone != null && m.phone!.isNotEmpty) _infoRow(l10n.memberContactLabel, m.phone!),
           ],
         ),
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.accent, foregroundColor: Colors.black),
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Tutup', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(l10n.commonClose, style: const TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -423,8 +427,14 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     final viewMode = ref.watch(memberViewModeProvider);
     final authState = ref.watch(authProvider).valueOrNull;
     final isOwner = authState?.admin?.isOwner ?? false;
-    final features = authState?.admin?.gym?.features ?? [];
-    final hasSessionPackages = features.contains('session_packages');
+    final gyms = ref.watch(myGymsProvider).valueOrNull ?? const <GymSimple>[];
+    final features = AccessControl.resolveActiveFeatures(
+      admin: authState?.admin,
+      gyms: gyms,
+      activeGymId: authState?.activeGymId,
+    );
+    final hasSessionPackages = AccessControl.hasSessionPackagesFeature(features);
+    final hasPtFeature = AccessControl.hasPtFeature(features);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -694,7 +704,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
                             ? _buildEmptyState()
                             : (viewMode == 'table' && isWide)
                                 ? _buildTableView(isOwner, hasSessionPackages)
-                                : _buildGridView(isWide, isOwner, hasSessionPackages),
+                                : _buildGridView(isWide, isOwner, hasSessionPackages, hasPtFeature),
                       ),
               ),
             ],
@@ -796,7 +806,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
     );
   }
 
-  Widget _buildGridView(bool isWide, bool isOwner, bool hasSessionPackages) {
+  Widget _buildGridView(bool isWide, bool isOwner, bool hasSessionPackages, bool hasPtFeature) {
     final gymName = ref.read(authProvider).valueOrNull?.admin?.gym?.name ?? 'FitFlow Gym';
 
     if (isWide) {
@@ -822,6 +832,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
             gymName: gymName,
             isOwner: isOwner,
             hasSessionPackages: hasSessionPackages,
+            hasPtFeature: hasPtFeature,
             onRefresh: _refresh,
             onWaiverClick: () => _showWaiverDetails(_members[i]),
             onSuspendToggle: () => _handleSuspendToggle(_members[i]),
@@ -851,6 +862,7 @@ class _MembersScreenState extends ConsumerState<MembersScreen> {
           gymName: gymName,
           isOwner: isOwner,
           hasSessionPackages: hasSessionPackages,
+          hasPtFeature: hasPtFeature,
           onRefresh: _refresh,
           onWaiverClick: () => _showWaiverDetails(_members[i]),
           onSuspendToggle: () => _handleSuspendToggle(_members[i]),
@@ -1023,6 +1035,7 @@ class _MemberCard extends StatelessWidget {
   final String gymName;
   final bool isOwner;
   final bool hasSessionPackages;
+  final bool hasPtFeature;
   final VoidCallback onRefresh;
   final VoidCallback onWaiverClick;
   final VoidCallback onSuspendToggle;
@@ -1033,6 +1046,7 @@ class _MemberCard extends StatelessWidget {
     required this.gymName,
     required this.isOwner,
     required this.hasSessionPackages,
+    required this.hasPtFeature,
     required this.onRefresh,
     required this.onWaiverClick,
     required this.onSuspendToggle,
@@ -1041,6 +1055,7 @@ class _MemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final m = member;
     final isArchived = m.isArchived;
 
@@ -1250,8 +1265,8 @@ class _MemberCard extends StatelessWidget {
               _GymSessionsBar(member: m),
             ],
 
-            // ── PT Sessions Row ──
-            if (m.ptSessionTotal > 0 || m.remainingPtSessions > 0) ...[
+            // ── PT Sessions Row (strictly gated behind hasPtFeature) ──
+            if (hasPtFeature && (m.ptSessionTotal > 0 || m.remainingPtSessions > 0)) ...[
               const SizedBox(height: 8),
               _PtSessionsRow(member: m),
             ],
@@ -1264,7 +1279,7 @@ class _MemberCard extends StatelessWidget {
                 _WhatsAppActionButton(member: m, gymName: gymName),
                 const SizedBox(width: 6),
                 _IconActionButton(
-                  tooltip: 'Perpanjang Membership',
+                  tooltip: l10n.memberExtendTooltip,
                   icon: LucideIcons.refreshCw,
                   color: AppColors.accent,
                   bgColor: AppColors.accent.withAlpha(25),
@@ -1275,7 +1290,7 @@ class _MemberCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 _IconActionButton(
-                  tooltip: 'Edit Member',
+                  tooltip: l10n.memberEditTooltip,
                   icon: LucideIcons.edit2,
                   color: AppColors.textSecondary,
                   bgColor: AppColors.surface,
@@ -1286,7 +1301,7 @@ class _MemberCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 _IconActionButton(
-                  tooltip: 'Lihat Surat Pernyataan / Sertifikat Waiver',
+                  tooltip: l10n.memberWaiverTooltip,
                   icon: LucideIcons.shieldCheck,
                   color: m.waiverAccepted ? const Color(0xFF38BDF8) : AppColors.error,
                   bgColor: (m.waiverAccepted ? const Color(0xFF38BDF8) : AppColors.error).withAlpha(20),
@@ -1302,7 +1317,7 @@ class _MemberCard extends StatelessWidget {
                 if (isOwner) ...[
                   const SizedBox(width: 6),
                   _IconActionButton(
-                    tooltip: isArchived ? 'Restore / Hapus' : 'Arsipkan Member',
+                    tooltip: isArchived ? l10n.memberRestoreTooltip : l10n.memberArchiveTooltip,
                     icon: isArchived ? LucideIcons.rotateCcw : LucideIcons.trash2,
                     color: isArchived ? AppColors.success : AppColors.error,
                     bgColor: (isArchived ? AppColors.success : AppColors.error).withAlpha(20),
@@ -1387,6 +1402,7 @@ class _WaiverChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (!waiverAccepted) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -1395,12 +1411,15 @@ class _WaiverChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           border: Border.all(color: const Color(0xFFEF4444).withAlpha(70)),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(LucideIcons.fileText, size: 9, color: Color(0xFFF87171)),
-            SizedBox(width: 3),
-            Text('No Waiver', style: TextStyle(color: Color(0xFFF87171), fontSize: 9.5, fontWeight: FontWeight.bold)),
+            const Icon(LucideIcons.fileText, size: 9, color: Color(0xFFF87171)),
+            const SizedBox(width: 3),
+            Text(
+              l10n.memberNoWaiverChip,
+              style: const TextStyle(color: Color(0xFFF87171), fontSize: 9.5, fontWeight: FontWeight.bold),
+            ),
           ],
         ),
       );
@@ -1414,12 +1433,15 @@ class _WaiverChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(5),
           border: Border.all(color: const Color(0xFFF59E0B).withAlpha(70)),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(LucideIcons.alertTriangle, size: 9, color: Color(0xFFFBBF24)),
-            SizedBox(width: 3),
-            Text('Medis', style: TextStyle(color: Color(0xFFFBBF24), fontSize: 9.5, fontWeight: FontWeight.bold)),
+            const Icon(LucideIcons.alertTriangle, size: 9, color: Color(0xFFFBBF24)),
+            const SizedBox(width: 3),
+            Text(
+              l10n.memberParqAlertChip,
+              style: const TextStyle(color: Color(0xFFFBBF24), fontSize: 9.5, fontWeight: FontWeight.bold),
+            ),
           ],
         ),
       );
@@ -1432,12 +1454,15 @@ class _WaiverChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(5),
         border: Border.all(color: const Color(0xFF10B981).withAlpha(70)),
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(LucideIcons.shieldCheck, size: 9, color: Color(0xFF34D399)),
-          SizedBox(width: 3),
-          Text('Signed', style: TextStyle(color: Color(0xFF34D399), fontSize: 9.5, fontWeight: FontWeight.bold)),
+          const Icon(LucideIcons.shieldCheck, size: 9, color: Color(0xFF34D399)),
+          const SizedBox(width: 3),
+          Text(
+            l10n.memberWaiverChip,
+            style: const TextStyle(color: Color(0xFF34D399), fontSize: 9.5, fontWeight: FontWeight.bold),
+          ),
         ],
       ),
     );
@@ -1521,12 +1546,13 @@ class _PtSessionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          'PT SESSIONS',
-          style: TextStyle(color: AppColors.textMuted, fontSize: 10.5, fontWeight: FontWeight.w700),
+        Text(
+          l10n.memberPtSessionsLabel.toUpperCase(),
+          style: const TextStyle(color: AppColors.textMuted, fontSize: 10.5, fontWeight: FontWeight.w700),
         ),
         RichText(
           text: TextSpan(
@@ -1536,13 +1562,13 @@ class _PtSessionsRow extends StatelessWidget {
                 style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold, fontSize: 11.5),
               ),
               TextSpan(
-                text: '/${member.ptSessionTotal} selesai',
+                text: '/${member.ptSessionTotal}',
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
               ),
               if (member.remainingPtSessions > 0) ...[
                 const TextSpan(text: ' • ', style: TextStyle(color: AppColors.textMuted)),
                 TextSpan(
-                  text: '${member.remainingPtSessions} sisa',
+                  text: l10n.memberPtPkgLeft(member.remainingPtSessions),
                   style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold, fontSize: 11),
                 ),
               ],

@@ -919,6 +919,1380 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Mulai'**
   String get onboardingStartAction;
+
+  /// No description provided for @refocusCameraBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Fokus Ulang'**
+  String get refocusCameraBtn;
+
+  /// No description provided for @tapToRefocusHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk layar untuk fokus ulang · jika blur tekan Fokus Ulang'**
+  String get tapToRefocusHint;
+
+  /// No description provided for @cameraRefocusingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Memfokuskan ulang kamera...'**
+  String get cameraRefocusingLabel;
+
+  /// No description provided for @scanQrPositionHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Posisikan QR Code di dalam kotak'**
+  String get scanQrPositionHint;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get commonCancel;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get commonDelete;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Konfirmasi'**
+  String get commonConfirm;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get commonClose;
+
+  /// No description provided for @commonOptional.
+  ///
+  /// In id, this message translates to:
+  /// **'Opsional'**
+  String get commonOptional;
+
+  /// No description provided for @commonSaving.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyimpan...'**
+  String get commonSaving;
+
+  /// No description provided for @commonAuto.
+  ///
+  /// In id, this message translates to:
+  /// **'Auto'**
+  String get commonAuto;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get commonAll;
+
+  /// No description provided for @commonActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get commonActive;
+
+  /// No description provided for @commonInactive.
+  ///
+  /// In id, this message translates to:
+  /// **'Nonaktif'**
+  String get commonInactive;
+
+  /// No description provided for @commonCamera.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera'**
+  String get commonCamera;
+
+  /// No description provided for @commonGallery.
+  ///
+  /// In id, this message translates to:
+  /// **'Galeri'**
+  String get commonGallery;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In id, this message translates to:
+  /// **'Ya'**
+  String get commonYes;
+
+  /// No description provided for @pkgMobileTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket membership'**
+  String get pkgMobileTitle;
+
+  /// No description provided for @pkgMobileSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelola paket, harga, dan akses gym.'**
+  String get pkgMobileSubtitle;
+
+  /// No description provided for @pkgGuidePill.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan'**
+  String get pkgGuidePill;
+
+  /// No description provided for @pkgAddBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah paket'**
+  String get pkgAddBtn;
+
+  /// No description provided for @pkgSearchPlaceholder.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari nama atau tipe paket...'**
+  String get pkgSearchPlaceholder;
+
+  /// No description provided for @pkgFilterAllCount.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua · {count}'**
+  String pkgFilterAllCount(int count);
+
+  /// No description provided for @pkgFilterActiveCount.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif · {count}'**
+  String pkgFilterActiveCount(int count);
+
+  /// No description provided for @pkgFilterInactiveCount.
+  ///
+  /// In id, this message translates to:
+  /// **'Nonaktif · {count}'**
+  String pkgFilterInactiveCount(int count);
+
+  /// No description provided for @pkgCountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} paket membership'**
+  String pkgCountLabel(int count);
+
+  /// No description provided for @pkgEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada paket membership'**
+  String get pkgEmptyTitle;
+
+  /// No description provided for @pkgEmptyFiltered.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada paket yang cocok dengan pencarian.'**
+  String get pkgEmptyFiltered;
+
+  /// No description provided for @pkgEmptyActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada paket aktif yang cocok.'**
+  String get pkgEmptyActive;
+
+  /// No description provided for @pkgEmptyInactive.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada paket nonaktif yang cocok.'**
+  String get pkgEmptyInactive;
+
+  /// No description provided for @pkgSortNewest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terbaru'**
+  String get pkgSortNewest;
+
+  /// No description provided for @pkgSortOldest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlama'**
+  String get pkgSortOldest;
+
+  /// No description provided for @pkgSortNameAsc.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama A–Z'**
+  String get pkgSortNameAsc;
+
+  /// No description provided for @pkgSortPriceAsc.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga Terendah'**
+  String get pkgSortPriceAsc;
+
+  /// No description provided for @pkgSortPriceDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga Tertinggi'**
+  String get pkgSortPriceDesc;
+
+  /// No description provided for @pkgUnitMonthSingular.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulan'**
+  String get pkgUnitMonthSingular;
+
+  /// No description provided for @pkgUnitMonthPlural.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulan'**
+  String get pkgUnitMonthPlural;
+
+  /// No description provided for @pkgUnitWeekSingular.
+  ///
+  /// In id, this message translates to:
+  /// **'Minggu'**
+  String get pkgUnitWeekSingular;
+
+  /// No description provided for @pkgUnitWeekPlural.
+  ///
+  /// In id, this message translates to:
+  /// **'Minggu'**
+  String get pkgUnitWeekPlural;
+
+  /// No description provided for @pkgUnitSessionsShort.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi'**
+  String get pkgUnitSessionsShort;
+
+  /// No description provided for @pkgUnitMinShort.
+  ///
+  /// In id, this message translates to:
+  /// **'mnt'**
+  String get pkgUnitMinShort;
+
+  /// No description provided for @pkgPerVisitDaily.
+  ///
+  /// In id, this message translates to:
+  /// **'Per Kunjungan / Harian'**
+  String get pkgPerVisitDaily;
+
+  /// No description provided for @pkgDiscountOff.
+  ///
+  /// In id, this message translates to:
+  /// **'{percent}% OFF'**
+  String pkgDiscountOff(int percent);
+
+  /// No description provided for @pkgBadgeNewOnly.
+  ///
+  /// In id, this message translates to:
+  /// **'Khusus Member Baru'**
+  String get pkgBadgeNewOnly;
+
+  /// No description provided for @pkgBadgeExistingOnly.
+  ///
+  /// In id, this message translates to:
+  /// **'Khusus Member Lama'**
+  String get pkgBadgeExistingOnly;
+
+  /// No description provided for @pkgNoAdminFee.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa Biaya Admin'**
+  String get pkgNoAdminFee;
+
+  /// No description provided for @pkgAdminFeeOnce.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya Admin 1x/Paket'**
+  String get pkgAdminFeeOnce;
+
+  /// No description provided for @pkgBonusPtBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'+{count} Sesi PT'**
+  String pkgBonusPtBadge(int count);
+
+  /// No description provided for @pkgBonusDaysBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'+{count} Hari Ekstra'**
+  String pkgBonusDaysBadge(int count);
+
+  /// No description provided for @pkgCapacityBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Orang / Paket'**
+  String pkgCapacityBadge(int count);
+
+  /// No description provided for @pkgExtraMemberBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Ekstra Anggota'**
+  String get pkgExtraMemberBadge;
+
+  /// No description provided for @pkgQuotaBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Kuota: {count}'**
+  String pkgQuotaBadge(int count);
+
+  /// No description provided for @pkgToggleActiveSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket diaktifkan'**
+  String get pkgToggleActiveSuccess;
+
+  /// No description provided for @pkgToggleInactiveSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket dinonaktifkan'**
+  String get pkgToggleInactiveSuccess;
+
+  /// No description provided for @pkgCreatedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket berhasil dibuat'**
+  String get pkgCreatedSuccess;
+
+  /// No description provided for @pkgUpdatedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket berhasil diperbarui'**
+  String get pkgUpdatedSuccess;
+
+  /// No description provided for @pkgDeletedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket berhasil dihapus'**
+  String get pkgDeletedSuccess;
+
+  /// No description provided for @pkgDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus Paket?'**
+  String get pkgDeleteTitle;
+
+  /// No description provided for @pkgDeleteDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket \"{name}\" akan dihapus dari katalog. Member yang sudah aktif tetap dapat menggunakannya.'**
+  String pkgDeleteDesc(String name);
+
+  /// No description provided for @pkgFormAddTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah paket'**
+  String get pkgFormAddTitle;
+
+  /// No description provided for @pkgFormEditTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit paket'**
+  String get pkgFormEditTitle;
+
+  /// No description provided for @pkgFormBadgeNew.
+  ///
+  /// In id, this message translates to:
+  /// **'BARU'**
+  String get pkgFormBadgeNew;
+
+  /// No description provided for @pkgFormBadgeEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'EDIT'**
+  String get pkgFormBadgeEdit;
+
+  /// No description provided for @pkgFormAddSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat paket membership yang sesuai kebutuhan gym.'**
+  String get pkgFormAddSubtitle;
+
+  /// No description provided for @pkgFormEditSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbarui informasi, harga, dan akses paket.'**
+  String get pkgFormEditSubtitle;
+
+  /// No description provided for @pkgFormPreviewLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'PRATINJAU KARTU'**
+  String get pkgFormPreviewLabel;
+
+  /// No description provided for @pkgFormPreviewSampleName.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh Paket Membership'**
+  String get pkgFormPreviewSampleName;
+
+  /// No description provided for @pkgFormInfoSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi paket'**
+  String get pkgFormInfoSection;
+
+  /// No description provided for @pkgFormNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Paket'**
+  String get pkgFormNameLabel;
+
+  /// No description provided for @pkgFormNameHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misal: Gold 3 Bulan / Couple Promo'**
+  String get pkgFormNameHint;
+
+  /// No description provided for @pkgFormTypeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tipe Paket'**
+  String get pkgFormTypeLabel;
+
+  /// No description provided for @pkgFormTypePeriod.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulanan'**
+  String get pkgFormTypePeriod;
+
+  /// No description provided for @pkgFormTypeWeek.
+  ///
+  /// In id, this message translates to:
+  /// **'Mingguan'**
+  String get pkgFormTypeWeek;
+
+  /// No description provided for @pkgFormTypeSession.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket Sesi'**
+  String get pkgFormTypeSession;
+
+  /// No description provided for @pkgFormTypePerVisit.
+  ///
+  /// In id, this message translates to:
+  /// **'Per Kunjungan'**
+  String get pkgFormTypePerVisit;
+
+  /// No description provided for @pkgFormDescLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Deskripsi'**
+  String get pkgFormDescLabel;
+
+  /// No description provided for @pkgFormDescHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelaskan benefit atau aturan singkat paket...'**
+  String get pkgFormDescHint;
+
+  /// No description provided for @pkgFormPriceDurationSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga & durasi'**
+  String get pkgFormPriceDurationSection;
+
+  /// No description provided for @pkgFormPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga (Rp)'**
+  String get pkgFormPriceLabel;
+
+  /// No description provided for @pkgFormDurationLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi'**
+  String get pkgFormDurationLabel;
+
+  /// No description provided for @pkgFormValidityMonthsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Masa Berlaku (Bulan)'**
+  String get pkgFormValidityMonthsLabel;
+
+  /// No description provided for @pkgFormTotalSessionsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total Kunjungan Gym'**
+  String get pkgFormTotalSessionsLabel;
+
+  /// No description provided for @pkgFormSessionDurationLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi per Sesi (mnt)'**
+  String get pkgFormSessionDurationLabel;
+
+  /// No description provided for @pkgFormValidityWeekHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket mingguan dibatasi 1 hingga 3 minggu.'**
+  String get pkgFormValidityWeekHelper;
+
+  /// No description provided for @pkgFormValidityMonthHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Akses gym tanpa batas selama masa berlaku aktif.'**
+  String get pkgFormValidityMonthHelper;
+
+  /// No description provided for @pkgFormPerVisitHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket harian berlaku 1x kunjungan di Turnstile Gate.'**
+  String get pkgFormPerVisitHelper;
+
+  /// No description provided for @pkgFormOverstayToleranceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Toleransi Overstay (mnt)'**
+  String get pkgFormOverstayToleranceLabel;
+
+  /// No description provided for @pkgFormOverstayFeeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Denda Overstay (Rp)'**
+  String get pkgFormOverstayFeeLabel;
+
+  /// No description provided for @pkgFormOverstayIntervalLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Interval Denda (mnt)'**
+  String get pkgFormOverstayIntervalLabel;
+
+  /// No description provided for @pkgFormApplyRegFee.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenakan Biaya Registrasi?'**
+  String get pkgFormApplyRegFee;
+
+  /// No description provided for @pkgFormRegFeeModeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya Registrasi Dikenakan Ke'**
+  String get pkgFormRegFeeModeLabel;
+
+  /// No description provided for @pkgFormRegFeePerPerson.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua Orang Baru (Per Orang)'**
+  String get pkgFormRegFeePerPerson;
+
+  /// No description provided for @pkgFormRegFeePerPackage.
+  ///
+  /// In id, this message translates to:
+  /// **'1 Orang Saja (1x Per Paket)'**
+  String get pkgFormRegFeePerPackage;
+
+  /// No description provided for @pkgFormRegFeePerPersonDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya registrasi dikalikan jumlah orang baru di paket. Member perpanjang tetap Rp 0.'**
+  String get pkgFormRegFeePerPersonDesc;
+
+  /// No description provided for @pkgFormRegFeePerPackageDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya registrasi hanya ditagih 1x per pembelian paket, cocok untuk paket Couple/Duo.'**
+  String get pkgFormRegFeePerPackageDesc;
+
+  /// No description provided for @pkgFormApplicableToLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku Untuk (Target Peserta)'**
+  String get pkgFormApplicableToLabel;
+
+  /// No description provided for @pkgFormApplicableAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua Member (Baru & Perpanjang)'**
+  String get pkgFormApplicableAll;
+
+  /// No description provided for @pkgFormApplicableNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Khusus Member Baru (Register Only)'**
+  String get pkgFormApplicableNew;
+
+  /// No description provided for @pkgFormApplicableExisting.
+  ///
+  /// In id, this message translates to:
+  /// **'Khusus Perpanjang (Existing Only)'**
+  String get pkgFormApplicableExisting;
+
+  /// No description provided for @pkgFormPromoSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Promo & Bundling (Opsional)'**
+  String get pkgFormPromoSection;
+
+  /// No description provided for @pkgFormOriginalPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga Coret (Rp)'**
+  String get pkgFormOriginalPriceLabel;
+
+  /// No description provided for @pkgFormBonusPtLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus Sesi PT'**
+  String get pkgFormBonusPtLabel;
+
+  /// No description provided for @pkgFormBonusDaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus Hari Aktif'**
+  String get pkgFormBonusDaysLabel;
+
+  /// No description provided for @pkgFormMemberCapacityLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kapasitas Member per Paket'**
+  String get pkgFormMemberCapacityLabel;
+
+  /// No description provided for @pkgFormMemberCapacityHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Default 1 (perorangan). Isi >1 untuk paket Couple/Bestie/Grup.'**
+  String get pkgFormMemberCapacityHelper;
+
+  /// No description provided for @pkgFormPartnerCriteriaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kriteria Partner Tambahan'**
+  String get pkgFormPartnerCriteriaLabel;
+
+  /// No description provided for @pkgFormPartnerAny.
+  ///
+  /// In id, this message translates to:
+  /// **'Bebas: Member Lama atau Baru'**
+  String get pkgFormPartnerAny;
+
+  /// No description provided for @pkgFormPartnerNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Wajib Orang Baru'**
+  String get pkgFormPartnerNew;
+
+  /// No description provided for @pkgFormPartnerExisting.
+  ///
+  /// In id, this message translates to:
+  /// **'Wajib Sesama Member Lama'**
+  String get pkgFormPartnerExisting;
+
+  /// No description provided for @pkgFormAllowExtraMembers.
+  ///
+  /// In id, this message translates to:
+  /// **'Izinkan Tambah Anggota Ekstra'**
+  String get pkgFormAllowExtraMembers;
+
+  /// No description provided for @pkgFormExtraMemberPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per Anggota Ekstra (Rp)'**
+  String get pkgFormExtraMemberPriceLabel;
+
+  /// No description provided for @pkgFormCampaignQuotaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kuota Pembeli Promo'**
+  String get pkgFormCampaignQuotaLabel;
+
+  /// No description provided for @pkgFormCampaignQuotaHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan jika tanpa batas kuota'**
+  String get pkgFormCampaignQuotaHint;
+
+  /// No description provided for @pkgFormAddonsSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan Add-On & Rental'**
+  String get pkgFormAddonsSection;
+
+  /// No description provided for @pkgFormAddonFree.
+  ///
+  /// In id, this message translates to:
+  /// **'Gratis'**
+  String get pkgFormAddonFree;
+
+  /// No description provided for @pkgFormAddonDiscounted.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga Khusus'**
+  String get pkgFormAddonDiscounted;
+
+  /// No description provided for @pkgFormAddonDiscountPriceHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga diskon (Rp)'**
+  String get pkgFormAddonDiscountPriceHint;
+
+  /// No description provided for @pkgFormStatusSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Status paket'**
+  String get pkgFormStatusSection;
+
+  /// No description provided for @pkgFormStatusActiveDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket ditampilkan di katalog penjualan & pendaftaran.'**
+  String get pkgFormStatusActiveDesc;
+
+  /// No description provided for @pkgFormStatusInactiveDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket disembunyikan dari katalog penjualan.'**
+  String get pkgFormStatusInactiveDesc;
+
+  /// No description provided for @pkgFormEditNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan hanya berlaku untuk pendaftaran atau perpanjangan berikutnya.'**
+  String get pkgFormEditNotice;
+
+  /// No description provided for @pkgFormRequiredNameError.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama paket wajib diisi'**
+  String get pkgFormRequiredNameError;
+
+  /// No description provided for @pkgFormWeeklyRangeError.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket mingguan harus antara 1 dan 3 minggu'**
+  String get pkgFormWeeklyRangeError;
+
+  /// No description provided for @pkgFormSaveBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan paket'**
+  String get pkgFormSaveBtn;
+
+  /// No description provided for @pkgFormSaveChangesBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan perubahan'**
+  String get pkgFormSaveChangesBtn;
+
+  /// No description provided for @memberFilterAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua Member'**
+  String get memberFilterAll;
+
+  /// No description provided for @memberFilterActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get memberFilterActive;
+
+  /// No description provided for @memberFilterExpiring.
+  ///
+  /// In id, this message translates to:
+  /// **'Segera Habis'**
+  String get memberFilterExpiring;
+
+  /// No description provided for @memberFilterSuspended.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditangguhkan'**
+  String get memberFilterSuspended;
+
+  /// No description provided for @memberFilterExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedaluwarsa'**
+  String get memberFilterExpired;
+
+  /// No description provided for @memberFilterArchived.
+  ///
+  /// In id, this message translates to:
+  /// **'Diarsipkan'**
+  String get memberFilterArchived;
+
+  /// No description provided for @memberAddTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah Member'**
+  String get memberAddTitle;
+
+  /// No description provided for @memberEditTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit Member'**
+  String get memberEditTitle;
+
+  /// No description provided for @memberInfoSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi member'**
+  String get memberInfoSection;
+
+  /// No description provided for @memberFullNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Lengkap *'**
+  String get memberFullNameLabel;
+
+  /// No description provided for @memberFullNameHint.
+  ///
+  /// In id, this message translates to:
+  /// **'John Doe'**
+  String get memberFullNameHint;
+
+  /// No description provided for @memberNameRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama wajib diisi'**
+  String get memberNameRequired;
+
+  /// No description provided for @memberIdLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'ID Member'**
+  String get memberIdLabel;
+
+  /// No description provided for @memberIdHint.
+  ///
+  /// In id, this message translates to:
+  /// **'cth. MEM-001'**
+  String get memberIdHint;
+
+  /// No description provided for @memberIdRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'ID Member wajib diisi'**
+  String get memberIdRequired;
+
+  /// No description provided for @memberRfidLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'RFID Card UID (Opsional / Akses Gate)'**
+  String get memberRfidLabel;
+
+  /// No description provided for @memberRfidHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tap kartu RFID atau masukkan UID'**
+  String get memberRfidHint;
+
+  /// No description provided for @memberSharedContactLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Gunakan Kontak Member Lain (Shared Phone & Email)'**
+  String get memberSharedContactLabel;
+
+  /// No description provided for @memberRefMemberLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Member Referensi *'**
+  String get memberRefMemberLabel;
+
+  /// No description provided for @memberRefMemberHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari nama atau no. HP member...'**
+  String get memberRefMemberHint;
+
+  /// No description provided for @memberRefMemberRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih member referensi'**
+  String get memberRefMemberRequired;
+
+  /// No description provided for @memberNoPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa No. HP'**
+  String get memberNoPhone;
+
+  /// No description provided for @memberEmailLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get memberEmailLabel;
+
+  /// No description provided for @memberEmailRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Email wajib diisi'**
+  String get memberEmailRequired;
+
+  /// No description provided for @memberPhoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'No. HP / WhatsApp'**
+  String get memberPhoneLabel;
+
+  /// No description provided for @memberPhoneRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'No. HP wajib diisi'**
+  String get memberPhoneRequired;
+
+  /// No description provided for @memberAddressLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat *'**
+  String get memberAddressLabel;
+
+  /// No description provided for @memberAddressHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat lengkap member...'**
+  String get memberAddressHint;
+
+  /// No description provided for @memberAddressRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat wajib diisi'**
+  String get memberAddressRequired;
+
+  /// No description provided for @memberPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto Profil Member'**
+  String get memberPhotoLabel;
+
+  /// No description provided for @memberChoosePhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Foto'**
+  String get memberChoosePhoto;
+
+  /// No description provided for @memberChooseNewPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Foto Baru'**
+  String get memberChooseNewPhoto;
+
+  /// No description provided for @memberPhotoFormatHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Format JPG/PNG, Maks. 5MB'**
+  String get memberPhotoFormatHint;
+
+  /// No description provided for @memberPickImageError.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal mengambil gambar: {error}'**
+  String memberPickImageError(String error);
+
+  /// No description provided for @memberSelectPackageSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Paket Membership *'**
+  String get memberSelectPackageSection;
+
+  /// No description provided for @memberNoPackages.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada paket di gym ini'**
+  String get memberNoPackages;
+
+  /// No description provided for @memberSelectPackageError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih paket membership terlebih dahulu'**
+  String get memberSelectPackageError;
+
+  /// No description provided for @memberSelectPtSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Personal Trainer (Sesi PT) *'**
+  String get memberSelectPtSection;
+
+  /// No description provided for @memberPtPackageSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket ini mencakup {count} Sesi Personal Trainer'**
+  String memberPtPackageSummary(int count);
+
+  /// No description provided for @memberPtBonusSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket ini memberikan Bonus {count} Sesi PT'**
+  String memberPtBonusSummary(int count);
+
+  /// No description provided for @memberPtAssignedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Personal Trainer yang Ditugaskan *'**
+  String get memberPtAssignedLabel;
+
+  /// No description provided for @memberPtHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Trainer...'**
+  String get memberPtHint;
+
+  /// No description provided for @memberPtRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Personal Trainer untuk paket sesi PT ini'**
+  String get memberPtRequiredError;
+
+  /// No description provided for @memberPartnerHeading.
+  ///
+  /// In id, this message translates to:
+  /// **'Partner {number}'**
+  String memberPartnerHeading(int number);
+
+  /// No description provided for @memberPartnerBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggota ke-{slot} dari paket {packageName}'**
+  String memberPartnerBanner(int slot, String packageName);
+
+  /// No description provided for @memberPartnerIdLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'ID Member'**
+  String get memberPartnerIdLabel;
+
+  /// No description provided for @memberPartnerNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Lengkap *'**
+  String get memberPartnerNameLabel;
+
+  /// No description provided for @memberPartnerNameHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap partner'**
+  String get memberPartnerNameHint;
+
+  /// No description provided for @memberPartnerNameRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap Partner {number} wajib diisi'**
+  String memberPartnerNameRequired(int number);
+
+  /// No description provided for @memberPartnerPhoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'No. HP / WhatsApp'**
+  String get memberPartnerPhoneLabel;
+
+  /// No description provided for @memberPartnerEmailLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get memberPartnerEmailLabel;
+
+  /// No description provided for @memberPartnerAddressLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat'**
+  String get memberPartnerAddressLabel;
+
+  /// No description provided for @memberPartnerAddressHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat lengkap partner...'**
+  String get memberPartnerAddressHint;
+
+  /// No description provided for @memberPartnerPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto Profil'**
+  String get memberPartnerPhotoLabel;
+
+  /// No description provided for @memberChoosePartnerPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Foto'**
+  String get memberChoosePartnerPhoto;
+
+  /// No description provided for @memberCapacityPeople.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Orang'**
+  String memberCapacityPeople(int count);
+
+  /// No description provided for @memberPtSessionsCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Sesi PT'**
+  String memberPtSessionsCount(int count);
+
+  /// No description provided for @memberPtBonusCount.
+  ///
+  /// In id, this message translates to:
+  /// **'+{count} Bonus PT'**
+  String memberPtBonusCount(int count);
+
+  /// No description provided for @memberGymSessionsCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Kunjungan Gym'**
+  String memberGymSessionsCount(int count);
+
+  /// No description provided for @memberMonthsCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} bulan'**
+  String memberMonthsCount(int count);
+
+  /// No description provided for @memberSaveBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan Member'**
+  String get memberSaveBtn;
+
+  /// No description provided for @memberSaveChangesBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan Perubahan'**
+  String get memberSaveChangesBtn;
+
+  /// No description provided for @memberAddedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Member berhasil ditambahkan'**
+  String get memberAddedSuccess;
+
+  /// No description provided for @memberUpdatedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Data member berhasil diperbarui'**
+  String get memberUpdatedSuccess;
+
+  /// No description provided for @memberLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal memuat data: {error}'**
+  String memberLoadError(String error);
+
+  /// No description provided for @memberGenerateIdError.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal generate ID: {error}'**
+  String memberGenerateIdError(String error);
+
+  /// No description provided for @memberChangePasswordSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah Kata Sandi'**
+  String get memberChangePasswordSection;
+
+  /// No description provided for @memberNewPasswordLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata Sandi Baru *'**
+  String get memberNewPasswordLabel;
+
+  /// No description provided for @memberNewPasswordHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Minimal 6 karakter'**
+  String get memberNewPasswordHint;
+
+  /// No description provided for @memberPasswordRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi baru wajib diisi'**
+  String get memberPasswordRequired;
+
+  /// No description provided for @memberPasswordMinLength.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi minimal 6 karakter'**
+  String get memberPasswordMinLength;
+
+  /// No description provided for @memberExtendSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Perpanjang Membership'**
+  String get memberExtendSection;
+
+  /// No description provided for @memberSelectPackageOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Paket'**
+  String get memberSelectPackageOption;
+
+  /// No description provided for @memberPaymentMethodLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Metode Pembayaran *'**
+  String get memberPaymentMethodLabel;
+
+  /// No description provided for @memberSelectPackageToExtend.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih paket untuk perpanjangan'**
+  String get memberSelectPackageToExtend;
+
+  /// No description provided for @memberStatusCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Status Keanggotaan'**
+  String get memberStatusCardTitle;
+
+  /// No description provided for @memberPackageLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket'**
+  String get memberPackageLabel;
+
+  /// No description provided for @memberValidUntilLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku Sampai'**
+  String get memberValidUntilLabel;
+
+  /// No description provided for @memberRemainingGymSessions.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa Kunjungan Gym'**
+  String get memberRemainingGymSessions;
+
+  /// No description provided for @memberPtSessionsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi PT'**
+  String get memberPtSessionsLabel;
+
+  /// No description provided for @memberPtPkgLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} sisa paket'**
+  String memberPtPkgLeft(int count);
+
+  /// No description provided for @memberIncludedAddonsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan Add-On Termasuk'**
+  String get memberIncludedAddonsLabel;
+
+  /// No description provided for @memberNoWaiverChip.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum Waiver'**
+  String get memberNoWaiverChip;
+
+  /// No description provided for @memberParqAlertChip.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert PAR-Q'**
+  String get memberParqAlertChip;
+
+  /// No description provided for @memberWaiverChip.
+  ///
+  /// In id, this message translates to:
+  /// **'Waiver'**
+  String get memberWaiverChip;
+
+  /// No description provided for @memberWaiverTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Liability Waiver'**
+  String get memberWaiverTitle;
+
+  /// No description provided for @memberWaiverStatusLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Status Waiver'**
+  String get memberWaiverStatusLabel;
+
+  /// No description provided for @memberWaiverSigned.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah Ditandatangani'**
+  String get memberWaiverSigned;
+
+  /// No description provided for @memberWaiverUnsigned.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum Ditandatangani'**
+  String get memberWaiverUnsigned;
+
+  /// No description provided for @memberParqLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kondisi Medis (PAR-Q)'**
+  String get memberParqLabel;
+
+  /// No description provided for @memberParqAlert.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada Riwayat Medis (Alert)'**
+  String get memberParqAlert;
+
+  /// No description provided for @memberParqNormal.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak Ada Riwayat Khusus'**
+  String get memberParqNormal;
+
+  /// No description provided for @memberContactLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kontak'**
+  String get memberContactLabel;
+
+  /// No description provided for @memberExtendTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Perpanjang Membership'**
+  String get memberExtendTooltip;
+
+  /// No description provided for @memberEditTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit Member'**
+  String get memberEditTooltip;
+
+  /// No description provided for @memberWaiverTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat Surat Pernyataan / Waiver'**
+  String get memberWaiverTooltip;
+
+  /// No description provided for @memberRestoreTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Pulihkan / Hapus'**
+  String get memberRestoreTooltip;
+
+  /// No description provided for @memberArchiveTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Arsipkan Member'**
+  String get memberArchiveTooltip;
+
+  /// No description provided for @memberArchiveTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Arsipkan Member?'**
+  String get memberArchiveTitle;
+
+  /// No description provided for @memberArchiveDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Member {name} akan dipindahkan ke arsip. Member tidak dapat check-in selama diarsipkan.'**
+  String memberArchiveDesc(String name);
+
+  /// No description provided for @memberArchiveAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Arsipkan'**
+  String get memberArchiveAction;
+
+  /// No description provided for @memberArchiveSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Member berhasil diarsipkan'**
+  String get memberArchiveSuccess;
 }
 
 class _AppLocalizationsDelegate

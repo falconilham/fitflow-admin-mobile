@@ -11,6 +11,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/api_repository.dart';
 import '../../../features/auth/providers/auth_provider.dart';
+import '../../../features/dashboard/providers/dashboard_providers.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/error_handler.dart';
 
 class PartnerMemberData {
@@ -108,13 +110,19 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
         ref.read(apiRepositoryProvider).getGymSettings(gymId).catchError((_) => const GymSettings()),
         ref.read(apiRepositoryProvider).getMembers(gymId, limit: 1000).catchError((_) => <Member>[]),
         ref.read(apiRepositoryProvider).getTrainers(gymId).catchError((_) => <Map<String, dynamic>>[]),
+        ref.read(apiRepositoryProvider).generateMemberId(gymId).catchError((_) => ''),
       ]);
+      if (!mounted) return;
       setState(() {
         _packages = results[0] as List<MembershipPackage>;
         _settings = results[1] as GymSettings;
         _allMembers = results[2] as List<Member>;
         final trainerData = results[3] as List<Map<String, dynamic>>;
         _trainers = trainerData.map((t) => Trainer.fromJson(t)).toList();
+        final generated = results[4] as String;
+        if (_memberIdCtrl.text.trim().isEmpty && generated.isNotEmpty) {
+          _memberIdCtrl.text = generated;
+        }
         _pkgLoading = false;
       });
     } catch (_) {
@@ -131,8 +139,13 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       _memberIdCtrl.text = id;
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final lang = Localizations.localeOf(context).languageCode;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal generate ID: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberGenerateIdError(ErrorHandler.parse(e, languageCode: lang))),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
@@ -149,8 +162,13 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       partner.memberIdCtrl.text = id;
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final lang = Localizations.localeOf(context).languageCode;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal generate ID partner: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberGenerateIdError(ErrorHandler.parse(e, languageCode: lang))),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     } finally {
@@ -176,8 +194,12 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal mengambil gambar: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberPickImageError('$e')),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     }
@@ -201,14 +223,19 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal mengambil gambar partner: $e'), backgroundColor: AppColors.error),
+          SnackBar(
+            content: Text(l10n.memberPickImageError('$e')),
+            backgroundColor: AppColors.error,
+          ),
         );
       }
     }
   }
 
   void _showPhotoSourceBottomSheet({PartnerMemberData? partner}) {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.surface,
@@ -221,7 +248,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.camera_alt_rounded, color: AppColors.accent),
-              title: const Text('Kamera', style: TextStyle(color: AppColors.textPrimary)),
+              title: Text(l10n.commonCamera, style: const TextStyle(color: AppColors.textPrimary)),
               onTap: () {
                 Navigator.pop(context);
                 if (partner != null) {
@@ -233,7 +260,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_rounded, color: AppColors.accent),
-              title: const Text('Galeri', style: TextStyle(color: AppColors.textPrimary)),
+              title: Text(l10n.commonGallery, style: const TextStyle(color: AppColors.textPrimary)),
               onTap: () {
                 Navigator.pop(context);
                 if (partner != null) {
@@ -249,7 +276,8 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
     );
   }
 
-  void _onPackageSelected(int pkgId) {
+  void _onPackageSelected(int pkgId, {required bool hasPtFeature}) {
+    final List<PartnerMemberData> newlyAdded = [];
     setState(() {
       _selectedPkg = pkgId;
       final pkg = _packages.firstWhere((p) => p.id == pkgId);
@@ -257,37 +285,44 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       // Adjust dynamic partner slots for group/multi-member packages
       final targetPartners = pkg.isGroupPackage ? pkg.memberCapacity - 1 : 0;
       while (_partners.length < targetPartners) {
-        _partners.add(PartnerMemberData());
+        final p = PartnerMemberData();
+        _partners.add(p);
+        newlyAdded.add(p);
       }
       while (_partners.length > targetPartners) {
         _partners.removeLast().dispose();
       }
 
-      // Reset trainer selection if package has no PT sessions
-      if (!pkg.hasPtSessions) {
+      // Reset trainer selection if package has no active PT sessions
+      if (!pkg.hasPtSessionsFor(hasPtFeature)) {
         _selectedTrainerId = null;
       }
     });
+    for (final partner in newlyAdded) {
+      _generatePartnerId(partner);
+    }
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit({required bool hasPtFeature}) async {
+    final l10n = AppLocalizations.of(context)!;
+    final langCode = Localizations.localeOf(context).languageCode;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_settings.requireMemberId && _memberIdCtrl.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Member ID wajib diisi')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.memberIdRequired)));
       return;
     }
     if (_selectedPkg == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Pilih paket membership')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.memberSelectPackageError)));
       return;
     }
 
     final pkg = _packages.firstWhere((p) => p.id == _selectedPkg);
 
-    // Validate PT Trainer if package has PT sessions
-    if (pkg.hasPtSessions && _selectedTrainerId == null) {
+    // Validate PT Trainer only if PT feature is active & package has PT sessions
+    if (pkg.hasPtSessionsFor(hasPtFeature) && _selectedTrainerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Pilih Personal Trainer untuk paket sesi PT ini'),
+        SnackBar(
+          content: Text(l10n.memberPtRequiredError),
           backgroundColor: AppColors.error,
         ),
       );
@@ -300,7 +335,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       if (p.nameCtrl.text.trim().isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Nama lengkap Partner ${i + 1} wajib diisi'),
+            content: Text(l10n.memberPartnerNameRequired(i + 1)),
             backgroundColor: AppColors.error,
           ),
         );
@@ -320,7 +355,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
         if (_memberIdCtrl.text.isNotEmpty) 'memberId': _memberIdCtrl.text.trim(),
         if (_rfidCtrl.text.isNotEmpty) 'rfidCardUid': _rfidCtrl.text.trim(),
         'packageId': _selectedPkg,
-        if (_selectedTrainerId != null) 'selectedTrainerId': _selectedTrainerId,
+        if (hasPtFeature && _selectedTrainerId != null) 'selectedTrainerId': _selectedTrainerId,
         if (_base64Image != null) 'memberPhoto': _base64Image,
         'isSharedPhone': _isSharedPhone,
         if (_isSharedPhone && _referenceMemberId != null) 'referenceMemberId': _referenceMemberId,
@@ -329,14 +364,14 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Member berhasil ditambahkan'), backgroundColor: AppColors.success),
+          SnackBar(content: Text(l10n.memberAddedSuccess), backgroundColor: AppColors.success),
         );
         context.pop();
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(ErrorHandler.parse(e)), backgroundColor: AppColors.error),
+          SnackBar(content: Text(ErrorHandler.parse(e, languageCode: langCode)), backgroundColor: AppColors.error),
         );
       }
     } finally {
@@ -346,6 +381,16 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final authState = ref.watch(authProvider).valueOrNull;
+    final gyms = ref.watch(myGymsProvider).valueOrNull ?? const <GymSimple>[];
+    final features = AccessControl.resolveActiveFeatures(
+      admin: authState?.admin,
+      gyms: gyms,
+      activeGymId: authState?.activeGymId,
+    );
+    final hasPtFeature = AccessControl.hasPtFeature(features);
+
     final emailRequired = _settings.mandatoryContact == 'email';
     final phoneRequired = _settings.mandatoryContact == 'phone';
     final selectedPkgObj = _selectedPkg != null
@@ -355,7 +400,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Tambah Member'),
+        title: Text(l10n.memberAddTitle),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
@@ -366,25 +411,25 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // ── INFORMASI MEMBER UTAMA ──
-            _section('Informasi Member Utama', [
-              _label('Nama Lengkap *'),
+            // ── INFORMASI MEMBER ──
+            _section(l10n.memberInfoSection, [
+              _label(l10n.memberFullNameLabel),
               TextFormField(
                 controller: _nameCtrl,
                 style: const TextStyle(color: AppColors.textPrimary),
-                validator: (v) => v!.isEmpty ? 'Nama wajib diisi' : null,
-                decoration: const InputDecoration(hintText: 'John Doe'),
+                validator: (v) => v!.isEmpty ? l10n.memberNameRequired : null,
+                decoration: InputDecoration(hintText: l10n.memberFullNameHint),
               ),
               const SizedBox(height: 14),
 
-              _label('Member ID${_settings.requireMemberId ? ' *' : ' (Opsional)'}'),
+              _label('${l10n.memberIdLabel}${_settings.requireMemberId ? ' *' : ' (${l10n.commonOptional})'}'),
               Row(
                 children: [
                   Expanded(
                     child: TextFormField(
                       controller: _memberIdCtrl,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(hintText: 'e.g. MEM-001'),
+                      decoration: InputDecoration(hintText: l10n.memberIdHint),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -396,17 +441,17 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                           )
-                        : const Text('Auto'),
+                        : Text(l10n.commonAuto),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
 
-              _label('RFID Card UID (Opsional / Gate Access)'),
+              _label(l10n.memberRfidLabel),
               TextFormField(
                 controller: _rfidCtrl,
                 style: const TextStyle(color: AppColors.textPrimary),
-                decoration: const InputDecoration(hintText: 'Tap kartu RFID atau masukkan UID'),
+                decoration: InputDecoration(hintText: l10n.memberRfidHint),
               ),
               const SizedBox(height: 14),
 
@@ -427,10 +472,10 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                       });
                     },
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Gunakan Kontak Member Lain (Shared Phone & Email)',
-                      style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                      l10n.memberSharedContactLabel,
+                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                     ),
                   ),
                 ],
@@ -438,9 +483,9 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
               const SizedBox(height: 14),
 
               if (_isSharedPhone) ...[
-                _label('Pilih Member Referensi *'),
+                _label(l10n.memberRefMemberLabel),
                 Autocomplete<Member>(
-                  displayStringForOption: (Member option) => '${option.name} (${option.phone ?? "No Phone"})',
+                  displayStringForOption: (Member option) => '${option.name} (${option.phone ?? l10n.memberNoPhone})',
                   optionsBuilder: (TextEditingValue textEditingValue) {
                     if (textEditingValue.text.isEmpty) {
                       return _allMembers;
@@ -488,7 +533,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        option.phone ?? 'No Phone',
+                                        option.phone ?? l10n.memberNoPhone,
                                         style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
                                       ),
                                     ],
@@ -506,49 +551,53 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                       controller: textEditingController,
                       focusNode: focusNode,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(
-                        hintText: 'Cari nama atau no. HP member...',
+                      decoration: InputDecoration(
+                        hintText: l10n.memberRefMemberHint,
                       ),
-                      validator: (v) => _isSharedPhone && _referenceMemberId == null ? 'Pilih member referensi' : null,
+                      validator: (v) => _isSharedPhone && _referenceMemberId == null ? l10n.memberRefMemberRequired : null,
                     );
                   },
                 ),
                 const SizedBox(height: 14),
               ],
 
-              _label('Email${emailRequired ? ' *' : ' (Opsional)'}'),
+              _label('${l10n.memberEmailLabel}${emailRequired ? ' *' : ' (${l10n.commonOptional})'}'),
               TextFormField(
                 controller: _emailCtrl,
                 keyboardType: TextInputType.emailAddress,
                 style: const TextStyle(color: AppColors.textPrimary),
                 readOnly: _isSharedPhone,
-                validator: emailRequired && !_isSharedPhone ? (v) => v!.isEmpty ? 'Email wajib diisi' : null : null,
-                decoration: InputDecoration(hintText: emailRequired ? 'john@email.com' : 'Email (Opsional)'),
+                validator: emailRequired && !_isSharedPhone ? (v) => v!.isEmpty ? l10n.memberEmailRequired : null : null,
+                decoration: InputDecoration(
+                  hintText: emailRequired ? 'john@email.com' : '${l10n.memberEmailLabel} (${l10n.commonOptional})',
+                ),
               ),
               const SizedBox(height: 14),
 
-              _label('No. HP${phoneRequired ? ' *' : ' (Opsional)'}'),
+              _label('${l10n.memberPhoneLabel}${phoneRequired ? ' *' : ' (${l10n.commonOptional})'}'),
               TextFormField(
                 controller: _phoneCtrl,
                 keyboardType: TextInputType.phone,
                 style: const TextStyle(color: AppColors.textPrimary),
                 readOnly: _isSharedPhone,
-                validator: phoneRequired && !_isSharedPhone ? (v) => v!.isEmpty ? 'No. HP wajib diisi' : null : null,
-                decoration: InputDecoration(hintText: phoneRequired ? '08xxxxxxxxxx' : 'No. HP (Opsional)'),
+                validator: phoneRequired && !_isSharedPhone ? (v) => v!.isEmpty ? l10n.memberPhoneRequired : null : null,
+                decoration: InputDecoration(
+                  hintText: phoneRequired ? '08xxxxxxxxxx' : '${l10n.memberPhoneLabel} (${l10n.commonOptional})',
+                ),
               ),
               const SizedBox(height: 14),
 
-              _label('Alamat *'),
+              _label(l10n.memberAddressLabel),
               TextFormField(
                 controller: _addressCtrl,
                 maxLines: 2,
                 style: const TextStyle(color: AppColors.textPrimary),
-                validator: (v) => v!.isEmpty ? 'Alamat wajib diisi' : null,
-                decoration: const InputDecoration(hintText: 'Alamat lengkap member...'),
+                validator: (v) => v!.isEmpty ? l10n.memberAddressRequired : null,
+                decoration: InputDecoration(hintText: l10n.memberAddressHint),
               ),
               const SizedBox(height: 14),
 
-              _label('Foto Profil Member'),
+              _label(l10n.memberPhotoLabel),
               const SizedBox(height: 4),
               Row(
                 children: [
@@ -568,7 +617,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                         ElevatedButton.icon(
                           onPressed: () => _showPhotoSourceBottomSheet(),
                           icon: const Icon(Icons.camera_alt_rounded, size: 18),
-                          label: const Text('Pilih Foto'),
+                          label: Text(l10n.memberChoosePhoto),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.card,
                             foregroundColor: AppColors.textPrimary,
@@ -576,9 +625,9 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Format JPG/PNG, Maks. 5MB',
-                          style: TextStyle(color: AppColors.textMuted, fontSize: 11),
+                        Text(
+                          l10n.memberPhotoFormatHint,
+                          style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
                         ),
                       ],
                     ),
@@ -589,23 +638,24 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
             const SizedBox(height: 16),
 
             // ── PILIH PAKET MEMBERSHIP ──
-            _section('Pilih Paket Membership *', [
+            _section(l10n.memberSelectPackageSection, [
               if (_pkgLoading)
                 const Center(child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2))
               else if (_packages.isEmpty)
-                const Text('Belum ada paket di gym ini', style: TextStyle(color: AppColors.textMuted))
+                Text(l10n.memberNoPackages, style: const TextStyle(color: AppColors.textMuted))
               else
                 ..._packages.map((p) => _PkgTile(
                       pkg: p,
+                      hasPtFeature: hasPtFeature,
                       selected: _selectedPkg == p.id,
-                      onTap: () => _onPackageSelected(p.id),
+                      onTap: () => _onPackageSelected(p.id, hasPtFeature: hasPtFeature),
                     )),
             ]),
             const SizedBox(height: 16),
 
-            // ── PEMILIHAN PERSONAL TRAINER (JIKA PAKET SESI PT / BONUS PT) ──
-            if (selectedPkgObj != null && selectedPkgObj.hasPtSessions) ...[
-              _section('Pilih Personal Trainer (Sesi PT) *', [
+            // ── PERSONAL TRAINER SELECTION (STRICTLY GATED BY hasPtFeature) ──
+            if (selectedPkgObj != null && selectedPkgObj.hasPtSessionsFor(hasPtFeature)) ...[
+              _section(l10n.memberSelectPtSection, [
                 Row(
                   children: [
                     const Icon(LucideIcons.dumbbell, size: 16, color: AppColors.accent),
@@ -613,15 +663,15 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                     Expanded(
                       child: Text(
                         selectedPkgObj.type == 'PT'
-                            ? 'Paket ini mencakup ${selectedPkgObj.totalSessions ?? 1} Sesi Personal Trainer'
-                            : 'Paket ini memberikan Bonus ${selectedPkgObj.bonusPtSessions} Sesi PT',
+                            ? l10n.memberPtPackageSummary(selectedPkgObj.totalSessions ?? 1)
+                            : l10n.memberPtBonusSummary(selectedPkgObj.bonusPtSessions),
                         style: const TextStyle(color: AppColors.accent, fontSize: 12.5, fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                _label('Personal Trainer yang Ditugaskan *'),
+                _label(l10n.memberPtAssignedLabel),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   decoration: BoxDecoration(
@@ -635,7 +685,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                       dropdownColor: AppColors.surface,
                       isExpanded: true,
                       style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
-                      hint: const Text('Pilih Trainer...', style: TextStyle(color: AppColors.textMuted)),
+                      hint: Text(l10n.memberPtHint, style: const TextStyle(color: AppColors.textMuted)),
                       items: _trainers.map((t) {
                         return DropdownMenuItem<int>(
                           value: t.id,
@@ -655,13 +705,13 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
               const SizedBox(height: 16),
             ],
 
-            // ── DATA MULTI-MEMBER / PARTNER (JIKA KAPASITAS PAKET > 1) ──
+            // ── PARTNER CARDS WHEN CAPACITY > 1 (IDENTICAL LAYOUT TO PRIMARY MEMBER) ──
             if (_partners.isNotEmpty) ...[
               ...List.generate(_partners.length, (idx) {
                 final partner = _partners[idx];
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 16),
-                  child: _section('Partner / Sub Member #${idx + 1}', [
+                  child: _section(l10n.memberPartnerHeading(idx + 1), [
                     Container(
                       padding: const EdgeInsets.all(10),
                       margin: const EdgeInsets.only(bottom: 12),
@@ -676,22 +726,29 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Anggota ke-${idx + 2} dari paket ${selectedPkgObj?.name ?? "Duo/Group"}',
-                              style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w600),
+                              l10n.memberPartnerBanner(
+                                idx + 2,
+                                selectedPkgObj?.name ?? 'Duo/Group',
+                              ),
+                              style: const TextStyle(
+                                color: AppColors.accent,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
 
-                    _label('Member ID Partner (Opsional)'),
+                    _label('${l10n.memberPartnerIdLabel}${_settings.requireMemberId ? ' *' : ' (${l10n.commonOptional})'}'),
                     Row(
                       children: [
                         Expanded(
                           child: TextFormField(
                             controller: partner.memberIdCtrl,
                             style: const TextStyle(color: AppColors.textPrimary),
-                            decoration: const InputDecoration(hintText: 'e.g. MEM-002'),
+                            decoration: InputDecoration(hintText: l10n.memberIdHint),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -703,21 +760,21 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                                   height: 16,
                                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                                 )
-                              : const Text('Auto'),
+                              : Text(l10n.commonAuto),
                         ),
                       ],
                     ),
                     const SizedBox(height: 14),
 
-                    _label('Nama Lengkap Partner *'),
+                    _label(l10n.memberPartnerNameLabel),
                     TextFormField(
                       controller: partner.nameCtrl,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(hintText: 'Nama lengkap partner'),
+                      decoration: InputDecoration(hintText: l10n.memberPartnerNameHint),
                     ),
                     const SizedBox(height: 14),
 
-                    _label('No. WhatsApp / HP Partner${phoneRequired ? ' *' : ' (Opsional)'}'),
+                    _label('${l10n.memberPartnerPhoneLabel}${phoneRequired ? ' *' : ' (${l10n.commonOptional})'}'),
                     TextFormField(
                       controller: partner.phoneCtrl,
                       keyboardType: TextInputType.phone,
@@ -726,7 +783,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    _label('Email Partner${emailRequired ? ' *' : ' (Opsional)'}'),
+                    _label('${l10n.memberPartnerEmailLabel}${emailRequired ? ' *' : ' (${l10n.commonOptional})'}'),
                     TextFormField(
                       controller: partner.emailCtrl,
                       keyboardType: TextInputType.emailAddress,
@@ -735,24 +792,24 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    _label('RFID Card UID (Opsional / Gate Access)'),
+                    _label(l10n.memberRfidLabel),
                     TextFormField(
                       controller: partner.rfidCtrl,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(hintText: 'UID Kartu RFID Partner'),
+                      decoration: InputDecoration(hintText: l10n.memberRfidHint),
                     ),
                     const SizedBox(height: 14),
 
-                    _label('Alamat Partner (Opsional)'),
+                    _label('${l10n.memberPartnerAddressLabel} (${l10n.commonOptional})'),
                     TextFormField(
                       controller: partner.addressCtrl,
                       maxLines: 2,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: const InputDecoration(hintText: 'Alamat partner...'),
+                      decoration: InputDecoration(hintText: l10n.memberPartnerAddressHint),
                     ),
                     const SizedBox(height: 14),
 
-                    _label('Foto Profil Partner'),
+                    _label(l10n.memberPartnerPhotoLabel),
                     const SizedBox(height: 4),
                     Row(
                       children: [
@@ -769,7 +826,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                           child: ElevatedButton.icon(
                             onPressed: () => _showPhotoSourceBottomSheet(partner: partner),
                             icon: const Icon(Icons.camera_alt_rounded, size: 18),
-                            label: const Text('Pilih Foto Partner'),
+                            label: Text(l10n.memberChoosePartnerPhoto),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.card,
                               foregroundColor: AppColors.textPrimary,
@@ -789,14 +846,14 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
             SizedBox(
               height: 52,
               child: ElevatedButton(
-                onPressed: _loading ? null : _submit,
+                onPressed: _loading ? null : () => _submit(hasPtFeature: hasPtFeature),
                 child: _loading
                     ? const SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                       )
-                    : const Text('Simpan Member'),
+                    : Text(l10n.memberSaveBtn),
               ),
             ),
             const SizedBox(height: 40),
@@ -840,12 +897,19 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
 }
 
 class _PkgTile extends StatelessWidget {
-  const _PkgTile({required this.pkg, required this.selected, required this.onTap});
+  const _PkgTile({
+    required this.pkg,
+    required this.hasPtFeature,
+    required this.selected,
+    required this.onTap,
+  });
   final MembershipPackage pkg;
+  final bool hasPtFeature;
   final bool selected;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -888,12 +952,12 @@ class _PkgTile extends StatelessWidget {
                             border: Border.all(color: Colors.blue.withAlpha(100)),
                           ),
                           child: Text(
-                            '${pkg.memberCapacity} Orang',
+                            l10n.memberCapacityPeople(pkg.memberCapacity),
                             style: const TextStyle(color: Colors.blue, fontSize: 10.5, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ],
-                      if (pkg.hasPtSessions) ...[
+                      if (pkg.hasPtSessionsFor(hasPtFeature)) ...[
                         const SizedBox(width: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -904,8 +968,8 @@ class _PkgTile extends StatelessWidget {
                           ),
                           child: Text(
                             pkg.type == 'PT'
-                                ? '${pkg.totalSessions ?? 1} Sesi PT'
-                                : '+${pkg.bonusPtSessions} Bonus PT',
+                                ? l10n.memberPtSessionsCount(pkg.totalSessions ?? 1)
+                                : l10n.memberPtBonusCount(pkg.bonusPtSessions),
                             style: const TextStyle(color: Colors.purpleAccent, fontSize: 10.5, fontWeight: FontWeight.bold),
                           ),
                         ),
@@ -915,8 +979,10 @@ class _PkgTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     pkg.type == 'SESSION'
-                        ? '${pkg.totalSessions ?? 0} Sesi Kunjungan'
-                        : '${pkg.durationMonths} bulan',
+                        ? l10n.memberGymSessionsCount(pkg.totalSessions ?? 0)
+                        : pkg.type == 'WEEK'
+                            ? '${pkg.durationMonths} ${pkg.durationMonths == 1 ? l10n.pkgUnitWeekSingular : l10n.pkgUnitWeekPlural}'
+                            : l10n.memberMonthsCount(pkg.durationMonths),
                     style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
                   ),
                 ],

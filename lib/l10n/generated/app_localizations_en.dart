@@ -448,4 +448,757 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStartAction => 'Start';
+
+  @override
+  String get refocusCameraBtn => 'Refocus';
+
+  @override
+  String get tapToRefocusHint =>
+      'Tap preview to refocus · or press Refocus if blurry';
+
+  @override
+  String get cameraRefocusingLabel => 'Refocusing camera...';
+
+  @override
+  String get scanQrPositionHint => 'Position QR Code inside the frame';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonConfirm => 'Confirm';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonOptional => 'Optional';
+
+  @override
+  String get commonSaving => 'Saving...';
+
+  @override
+  String get commonAuto => 'Auto';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get commonActive => 'Active';
+
+  @override
+  String get commonInactive => 'Inactive';
+
+  @override
+  String get commonCamera => 'Camera';
+
+  @override
+  String get commonGallery => 'Gallery';
+
+  @override
+  String get commonYes => 'Yes';
+
+  @override
+  String get pkgMobileTitle => 'Package memberships';
+
+  @override
+  String get pkgMobileSubtitle => 'Manage plans, pricing, and gym access.';
+
+  @override
+  String get pkgGuidePill => 'Guide';
+
+  @override
+  String get pkgAddBtn => 'Add package';
+
+  @override
+  String get pkgSearchPlaceholder => 'Search package name or type...';
+
+  @override
+  String pkgFilterAllCount(int count) {
+    return 'All · $count';
+  }
+
+  @override
+  String pkgFilterActiveCount(int count) {
+    return 'Active · $count';
+  }
+
+  @override
+  String pkgFilterInactiveCount(int count) {
+    return 'Inactive · $count';
+  }
+
+  @override
+  String pkgCountLabel(int count) {
+    return '$count packages';
+  }
+
+  @override
+  String get pkgEmptyTitle => 'No membership packages yet';
+
+  @override
+  String get pkgEmptyFiltered => 'No packages match your search.';
+
+  @override
+  String get pkgEmptyActive => 'No active packages match the filter.';
+
+  @override
+  String get pkgEmptyInactive => 'No inactive packages match the filter.';
+
+  @override
+  String get pkgSortNewest => 'Newest';
+
+  @override
+  String get pkgSortOldest => 'Oldest';
+
+  @override
+  String get pkgSortNameAsc => 'Name A–Z';
+
+  @override
+  String get pkgSortPriceAsc => 'Lowest Price';
+
+  @override
+  String get pkgSortPriceDesc => 'Highest Price';
+
+  @override
+  String get pkgUnitMonthSingular => 'Month';
+
+  @override
+  String get pkgUnitMonthPlural => 'Months';
+
+  @override
+  String get pkgUnitWeekSingular => 'Week';
+
+  @override
+  String get pkgUnitWeekPlural => 'Weeks';
+
+  @override
+  String get pkgUnitSessionsShort => 'sessions';
+
+  @override
+  String get pkgUnitMinShort => 'min';
+
+  @override
+  String get pkgPerVisitDaily => 'Per Visit / Daily';
+
+  @override
+  String pkgDiscountOff(int percent) {
+    return '$percent% OFF';
+  }
+
+  @override
+  String get pkgBadgeNewOnly => 'New Members Only';
+
+  @override
+  String get pkgBadgeExistingOnly => 'Existing Members Only';
+
+  @override
+  String get pkgNoAdminFee => 'No Admin Fee';
+
+  @override
+  String get pkgAdminFeeOnce => 'Admin Fee 1x/Pkg';
+
+  @override
+  String pkgBonusPtBadge(int count) {
+    return '+$count PT Sessions';
+  }
+
+  @override
+  String pkgBonusDaysBadge(int count) {
+    return '+$count Extra Days';
+  }
+
+  @override
+  String pkgCapacityBadge(int count) {
+    return '$count People / Pkg';
+  }
+
+  @override
+  String get pkgExtraMemberBadge => 'Extra Members';
+
+  @override
+  String pkgQuotaBadge(int count) {
+    return 'Quota: $count';
+  }
+
+  @override
+  String get pkgToggleActiveSuccess => 'Package activated';
+
+  @override
+  String get pkgToggleInactiveSuccess => 'Package deactivated';
+
+  @override
+  String get pkgCreatedSuccess => 'Package created successfully';
+
+  @override
+  String get pkgUpdatedSuccess => 'Package updated successfully';
+
+  @override
+  String get pkgDeletedSuccess => 'Package deleted successfully';
+
+  @override
+  String get pkgDeleteTitle => 'Delete Package?';
+
+  @override
+  String pkgDeleteDesc(String name) {
+    return 'Package \"$name\" will be removed from the catalog. Active members will keep access until expiry.';
+  }
+
+  @override
+  String get pkgFormAddTitle => 'Add package';
+
+  @override
+  String get pkgFormEditTitle => 'Edit package';
+
+  @override
+  String get pkgFormBadgeNew => 'NEW';
+
+  @override
+  String get pkgFormBadgeEdit => 'EDIT';
+
+  @override
+  String get pkgFormAddSubtitle =>
+      'Create a membership package tailored to your gym.';
+
+  @override
+  String get pkgFormEditSubtitle =>
+      'Update package info, pricing, and gym access.';
+
+  @override
+  String get pkgFormPreviewLabel => 'LIVE CARD PREVIEW';
+
+  @override
+  String get pkgFormPreviewSampleName => 'Sample Membership Package';
+
+  @override
+  String get pkgFormInfoSection => 'Package information';
+
+  @override
+  String get pkgFormNameLabel => 'Package Name';
+
+  @override
+  String get pkgFormNameHint => 'e.g., Gold 3 Months / Couple Promo';
+
+  @override
+  String get pkgFormTypeLabel => 'Package Type';
+
+  @override
+  String get pkgFormTypePeriod => 'Monthly';
+
+  @override
+  String get pkgFormTypeWeek => 'Weekly';
+
+  @override
+  String get pkgFormTypeSession => 'Session Package';
+
+  @override
+  String get pkgFormTypePerVisit => 'Per Visit';
+
+  @override
+  String get pkgFormDescLabel => 'Description';
+
+  @override
+  String get pkgFormDescHint => 'Describe package benefits or short rules...';
+
+  @override
+  String get pkgFormPriceDurationSection => 'Price & duration';
+
+  @override
+  String get pkgFormPriceLabel => 'Price (IDR)';
+
+  @override
+  String get pkgFormDurationLabel => 'Duration';
+
+  @override
+  String get pkgFormValidityMonthsLabel => 'Validity (Months)';
+
+  @override
+  String get pkgFormTotalSessionsLabel => 'Total Gym Visits';
+
+  @override
+  String get pkgFormSessionDurationLabel => 'Duration / Visit (min)';
+
+  @override
+  String get pkgFormValidityWeekHelper =>
+      'Weekly packages must be between 1 and 3 weeks.';
+
+  @override
+  String get pkgFormValidityMonthHelper =>
+      'Unlimited gym entry while validity duration remains active.';
+
+  @override
+  String get pkgFormPerVisitHelper =>
+      'Daily pass valid for 1 entry at Turnstile Gate.';
+
+  @override
+  String get pkgFormOverstayToleranceLabel => 'Overstay Tolerance (min)';
+
+  @override
+  String get pkgFormOverstayFeeLabel => 'Overstay Fee (IDR)';
+
+  @override
+  String get pkgFormOverstayIntervalLabel => 'Fee Interval (min)';
+
+  @override
+  String get pkgFormApplyRegFee => 'Apply Registration Fee?';
+
+  @override
+  String get pkgFormRegFeeModeLabel => 'Registration Fee Charged To';
+
+  @override
+  String get pkgFormRegFeePerPerson => 'All New People (Per Person)';
+
+  @override
+  String get pkgFormRegFeePerPackage => '1 Person Only (1x Per Package)';
+
+  @override
+  String get pkgFormRegFeePerPersonDesc =>
+      'Registration fee is multiplied by the number of new people. Renewing members stay Rp 0.';
+
+  @override
+  String get pkgFormRegFeePerPackageDesc =>
+      'Registration fee charged once per package purchase, ideal for Couple/Duo plans.';
+
+  @override
+  String get pkgFormApplicableToLabel => 'Applicable To (Target Audience)';
+
+  @override
+  String get pkgFormApplicableAll => 'All Members (New & Renewing)';
+
+  @override
+  String get pkgFormApplicableNew => 'New Members Only (Register Only)';
+
+  @override
+  String get pkgFormApplicableExisting => 'Renewing Members Only (Existing)';
+
+  @override
+  String get pkgFormPromoSection => 'Promo & Bundling (Optional)';
+
+  @override
+  String get pkgFormOriginalPriceLabel => 'Strikethrough Price (IDR)';
+
+  @override
+  String get pkgFormBonusPtLabel => 'Bonus PT Sessions';
+
+  @override
+  String get pkgFormBonusDaysLabel => 'Bonus Extra Days';
+
+  @override
+  String get pkgFormMemberCapacityLabel => 'Member Capacity per Package';
+
+  @override
+  String get pkgFormMemberCapacityHelper =>
+      'Default 1 (solo). Set >1 for Couple/Duo/Group plans.';
+
+  @override
+  String get pkgFormPartnerCriteriaLabel => 'Partner Member Criteria';
+
+  @override
+  String get pkgFormPartnerAny => 'Any: Existing or New Member';
+
+  @override
+  String get pkgFormPartnerNew => 'New Members Only';
+
+  @override
+  String get pkgFormPartnerExisting => 'Existing Members Only';
+
+  @override
+  String get pkgFormAllowExtraMembers => 'Allow Extra Members';
+
+  @override
+  String get pkgFormExtraMemberPriceLabel => 'Price per Extra Member (IDR)';
+
+  @override
+  String get pkgFormCampaignQuotaLabel => 'Promo Buyer Quota';
+
+  @override
+  String get pkgFormCampaignQuotaHint => 'Leave empty for unlimited quota';
+
+  @override
+  String get pkgFormAddonsSection => 'Add-On Services & Rental';
+
+  @override
+  String get pkgFormAddonFree => 'Free';
+
+  @override
+  String get pkgFormAddonDiscounted => 'Special Price';
+
+  @override
+  String get pkgFormAddonDiscountPriceHint => 'Discount price (IDR)';
+
+  @override
+  String get pkgFormStatusSection => 'Package status';
+
+  @override
+  String get pkgFormStatusActiveDesc =>
+      'Package is visible in sales & registration catalog.';
+
+  @override
+  String get pkgFormStatusInactiveDesc =>
+      'Package is hidden from the sales catalog.';
+
+  @override
+  String get pkgFormEditNotice =>
+      'Changes only apply to future signups or renewals.';
+
+  @override
+  String get pkgFormRequiredNameError => 'Package name is required';
+
+  @override
+  String get pkgFormWeeklyRangeError =>
+      'Weekly packages must be between 1 and 3 weeks';
+
+  @override
+  String get pkgFormSaveBtn => 'Save package';
+
+  @override
+  String get pkgFormSaveChangesBtn => 'Save changes';
+
+  @override
+  String get memberFilterAll => 'All Members';
+
+  @override
+  String get memberFilterActive => 'Active';
+
+  @override
+  String get memberFilterExpiring => 'Expiring Soon';
+
+  @override
+  String get memberFilterSuspended => 'Suspended';
+
+  @override
+  String get memberFilterExpired => 'Expired';
+
+  @override
+  String get memberFilterArchived => 'Archived';
+
+  @override
+  String get memberAddTitle => 'Add Member';
+
+  @override
+  String get memberEditTitle => 'Edit Member';
+
+  @override
+  String get memberInfoSection => 'Member information';
+
+  @override
+  String get memberFullNameLabel => 'Full Name *';
+
+  @override
+  String get memberFullNameHint => 'John Doe';
+
+  @override
+  String get memberNameRequired => 'Name is required';
+
+  @override
+  String get memberIdLabel => 'Member ID';
+
+  @override
+  String get memberIdHint => 'e.g. MEM-001';
+
+  @override
+  String get memberIdRequired => 'Member ID is required';
+
+  @override
+  String get memberRfidLabel => 'RFID Card UID (Optional / Gate Access)';
+
+  @override
+  String get memberRfidHint => 'Tap RFID card or enter UID';
+
+  @override
+  String get memberSharedContactLabel =>
+      'Use Another Member\'s Contact (Shared Phone & Email)';
+
+  @override
+  String get memberRefMemberLabel => 'Select Reference Member *';
+
+  @override
+  String get memberRefMemberHint => 'Search member name or phone...';
+
+  @override
+  String get memberRefMemberRequired => 'Select a reference member';
+
+  @override
+  String get memberNoPhone => 'No Phone';
+
+  @override
+  String get memberEmailLabel => 'Email';
+
+  @override
+  String get memberEmailRequired => 'Email is required';
+
+  @override
+  String get memberPhoneLabel => 'Phone / WhatsApp';
+
+  @override
+  String get memberPhoneRequired => 'Phone is required';
+
+  @override
+  String get memberAddressLabel => 'Address *';
+
+  @override
+  String get memberAddressHint => 'Member\'s full address...';
+
+  @override
+  String get memberAddressRequired => 'Address is required';
+
+  @override
+  String get memberPhotoLabel => 'Profile Photo';
+
+  @override
+  String get memberChoosePhoto => 'Choose Photo';
+
+  @override
+  String get memberChooseNewPhoto => 'Choose New Photo';
+
+  @override
+  String get memberPhotoFormatHint => 'JPG/PNG format, Max 5MB';
+
+  @override
+  String memberPickImageError(String error) {
+    return 'Failed to pick image: $error';
+  }
+
+  @override
+  String get memberSelectPackageSection => 'Select Membership Package *';
+
+  @override
+  String get memberNoPackages => 'No packages in this gym yet';
+
+  @override
+  String get memberSelectPackageError => 'Please select a membership package';
+
+  @override
+  String get memberSelectPtSection => 'Select Personal Trainer (PT Sessions) *';
+
+  @override
+  String memberPtPackageSummary(int count) {
+    return 'This package includes $count Personal Trainer Sessions';
+  }
+
+  @override
+  String memberPtBonusSummary(int count) {
+    return 'This package includes $count Bonus PT Sessions';
+  }
+
+  @override
+  String get memberPtAssignedLabel => 'Assigned Personal Trainer *';
+
+  @override
+  String get memberPtHint => 'Select Trainer...';
+
+  @override
+  String get memberPtRequiredError =>
+      'Select a Personal Trainer for this PT package';
+
+  @override
+  String memberPartnerHeading(int number) {
+    return 'Partner $number';
+  }
+
+  @override
+  String memberPartnerBanner(int slot, String packageName) {
+    return 'Member #$slot of package $packageName';
+  }
+
+  @override
+  String get memberPartnerIdLabel => 'Member ID';
+
+  @override
+  String get memberPartnerNameLabel => 'Full Name *';
+
+  @override
+  String get memberPartnerNameHint => 'Partner\'s full name';
+
+  @override
+  String memberPartnerNameRequired(int number) {
+    return 'Partner $number full name is required';
+  }
+
+  @override
+  String get memberPartnerPhoneLabel => 'Phone / WhatsApp';
+
+  @override
+  String get memberPartnerEmailLabel => 'Email';
+
+  @override
+  String get memberPartnerAddressLabel => 'Address';
+
+  @override
+  String get memberPartnerAddressHint => 'Partner\'s full address...';
+
+  @override
+  String get memberPartnerPhotoLabel => 'Profile Photo';
+
+  @override
+  String get memberChoosePartnerPhoto => 'Choose Photo';
+
+  @override
+  String memberCapacityPeople(int count) {
+    return '$count People';
+  }
+
+  @override
+  String memberPtSessionsCount(int count) {
+    return '$count PT Sessions';
+  }
+
+  @override
+  String memberPtBonusCount(int count) {
+    return '+$count Bonus PT';
+  }
+
+  @override
+  String memberGymSessionsCount(int count) {
+    return '$count Gym Visits';
+  }
+
+  @override
+  String memberMonthsCount(int count) {
+    return '$count months';
+  }
+
+  @override
+  String get memberSaveBtn => 'Save Member';
+
+  @override
+  String get memberSaveChangesBtn => 'Save Changes';
+
+  @override
+  String get memberAddedSuccess => 'Member added successfully';
+
+  @override
+  String get memberUpdatedSuccess => 'Member updated successfully';
+
+  @override
+  String memberLoadError(String error) {
+    return 'Failed to load data: $error';
+  }
+
+  @override
+  String memberGenerateIdError(String error) {
+    return 'Failed to generate ID: $error';
+  }
+
+  @override
+  String get memberChangePasswordSection => 'Change Password';
+
+  @override
+  String get memberNewPasswordLabel => 'New Password *';
+
+  @override
+  String get memberNewPasswordHint => 'Minimum 6 characters';
+
+  @override
+  String get memberPasswordRequired => 'New password is required';
+
+  @override
+  String get memberPasswordMinLength =>
+      'Password must be at least 6 characters';
+
+  @override
+  String get memberExtendSection => 'Extend Membership';
+
+  @override
+  String get memberSelectPackageOption => 'Select Package';
+
+  @override
+  String get memberPaymentMethodLabel => 'Payment Method *';
+
+  @override
+  String get memberSelectPackageToExtend => 'Select a package to extend';
+
+  @override
+  String get memberStatusCardTitle => 'Membership Status';
+
+  @override
+  String get memberPackageLabel => 'Package';
+
+  @override
+  String get memberValidUntilLabel => 'Valid Until';
+
+  @override
+  String get memberRemainingGymSessions => 'Remaining Gym Visits';
+
+  @override
+  String get memberPtSessionsLabel => 'PT Sessions';
+
+  @override
+  String memberPtPkgLeft(int count) {
+    return '$count pkg left';
+  }
+
+  @override
+  String get memberIncludedAddonsLabel => 'Included Add-On Services';
+
+  @override
+  String get memberNoWaiverChip => 'No Waiver';
+
+  @override
+  String get memberParqAlertChip => 'PAR-Q Alert';
+
+  @override
+  String get memberWaiverChip => 'Waiver';
+
+  @override
+  String get memberWaiverTitle => 'Liability Waiver';
+
+  @override
+  String get memberWaiverStatusLabel => 'Waiver Status';
+
+  @override
+  String get memberWaiverSigned => 'Signed';
+
+  @override
+  String get memberWaiverUnsigned => 'Not Signed';
+
+  @override
+  String get memberParqLabel => 'Medical Condition (PAR-Q)';
+
+  @override
+  String get memberParqAlert => 'Medical History Alert';
+
+  @override
+  String get memberParqNormal => 'No Special History';
+
+  @override
+  String get memberContactLabel => 'Contact';
+
+  @override
+  String get memberExtendTooltip => 'Extend Membership';
+
+  @override
+  String get memberEditTooltip => 'Edit Member';
+
+  @override
+  String get memberWaiverTooltip => 'View Liability Waiver / Certificate';
+
+  @override
+  String get memberRestoreTooltip => 'Restore / Delete';
+
+  @override
+  String get memberArchiveTooltip => 'Archive Member';
+
+  @override
+  String get memberArchiveTitle => 'Archive Member?';
+
+  @override
+  String memberArchiveDesc(String name) {
+    return 'Member $name will be moved to archive and won\'t be able to check in while archived.';
+  }
+
+  @override
+  String get memberArchiveAction => 'Archive';
+
+  @override
+  String get memberArchiveSuccess => 'Member archived successfully';
 }
