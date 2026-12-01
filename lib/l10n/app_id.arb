@@ -524,5 +524,6 @@
   "memberImportRecordTx": "Catat ke Transaksi Keuangan",
   "memberImportTxDate": "Tanggal Transaksi",
   "memberImportPickDate": "Pilih Tanggal",
-  "memberImportSuccess": "Member lama berhasil diimport"
+  "memberImportSuccess": "Member lama berhasil diimport",
+  "sessionReplacedNotice": "Sesi Anda berakhir karena akun ini baru saja login di perangkat lain."
 }

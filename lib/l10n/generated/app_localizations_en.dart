@@ -1431,4 +1431,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberImportSuccess => 'Existing member imported successfully';
+
+  @override
+  String get sessionReplacedNotice =>
+      'Your session ended because this account was signed in on another device.';
 }

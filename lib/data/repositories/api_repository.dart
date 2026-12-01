@@ -10,8 +10,16 @@ class ApiRepository {
 
   // Auth
   Future<Map<String, dynamic>> login(String email, String password) async {
-    final res = await _ref.read(dioProvider).post('/admin/login', data: {'email': email, 'password': password});
+    final res = await _ref.read(dioProvider).post('/admin/login', data: {
+      'email': email,
+      'password': password,
+      'clientPlatform': 'mobile',
+    });
     return res.data as Map<String, dynamic>;
+  }
+
+  Future<void> logout() async {
+    await _ref.read(dioProvider).post('/admin/logout');
   }
 
   Future<AdminInfo> getMe() async {

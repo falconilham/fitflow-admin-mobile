@@ -48,7 +48,10 @@ final dioProvider = Provider<Dio>((ref) {
       connectTimeout: const Duration(seconds: 30),
       sendTimeout: const Duration(seconds: 30),
       receiveTimeout: const Duration(seconds: 30),
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Client-Platform': 'mobile',
+      },
     ),
   );
 
@@ -103,8 +106,18 @@ final dioProvider = Provider<Dio>((ref) {
       onError: (error, handler) {
         if (error.response?.statusCode == 401 &&
             !error.requestOptions.path.endsWith('/login')) {
-          // Token expired or invalid -> logout
-          ref.read(authProvider.notifier).logout();
+          final currentAuth = ref.read(authProvider).valueOrNull;
+          if (currentAuth?.isAuthenticated == true) {
+            final data = error.response?.data;
+            final isReplaced =
+                data is Map && data['code'] == 'SESSION_REPLACED';
+            final msg = data is Map ? (data['message'] as String?) : null;
+            // Token expired or replaced by another login -> logout
+            ref.read(authProvider.notifier).logout(
+                  sessionReplaced: isReplaced,
+                  sessionReplacedMessage: isReplaced ? msg : null,
+                );
+          }
         }
         handler.next(error);
       },

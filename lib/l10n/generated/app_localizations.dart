@@ -2713,6 +2713,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Member lama berhasil diimport'**
   String get memberImportSuccess;
+
+  /// No description provided for @sessionReplacedNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi Anda berakhir karena akun ini baru saja login di perangkat lain.'**
+  String get sessionReplacedNotice;
 }
 
 class _AppLocalizationsDelegate

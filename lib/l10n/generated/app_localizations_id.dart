@@ -1435,4 +1435,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get memberImportSuccess => 'Member lama berhasil diimport';
+
+  @override
+  String get sessionReplacedNotice =>
+      'Sesi Anda berakhir karena akun ini baru saja login di perangkat lain.';
 }

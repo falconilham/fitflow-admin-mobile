@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/fitflow_logo.dart';
 import '../providers/auth_provider.dart';
 
@@ -54,9 +55,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final authState = ref.watch(authProvider);
     final isLoading = authState.isLoading;
-    final error = authState.valueOrNull?.error;
+    final authValue = authState.valueOrNull;
+    final error = authValue?.error;
+    final sessionNotice = authValue?.sessionReplaced == true
+        ? (authValue?.sessionReplacedMessage?.isNotEmpty == true
+            ? authValue!.sessionReplacedMessage!
+            : l10n.sessionReplacedNotice)
+        : null;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -201,7 +209,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        if (error != null) ...[
+                        if (error != null || sessionNotice != null) ...[
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
@@ -215,7 +223,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    error,
+                                    error ?? sessionNotice!,
                                     style: const TextStyle(color: AppColors.error, fontSize: 12),
                                   ),
                                 ),

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
@@ -13,6 +14,8 @@ class AuthState {
   final AdminInfo? admin;
   final int? activeGymId;
   final String? error;
+  final bool sessionReplaced;
+  final String? sessionReplacedMessage;
 
   const AuthState({
     this.status = AuthStatus.unauthenticated,
@@ -20,6 +23,8 @@ class AuthState {
     this.admin,
     this.activeGymId,
     this.error,
+    this.sessionReplaced = false,
+    this.sessionReplacedMessage,
   });
 
   bool get isAuthenticated =>
@@ -32,6 +37,9 @@ class AuthState {
     int? activeGymId,
     String? error,
     bool clearError = false,
+    bool? sessionReplaced,
+    String? sessionReplacedMessage,
+    bool clearSessionReplaced = false,
   }) =>
       AuthState(
         status: status ?? this.status,
@@ -39,6 +47,12 @@ class AuthState {
         admin: admin ?? this.admin,
         activeGymId: activeGymId ?? this.activeGymId,
         error: clearError ? null : (error ?? this.error),
+        sessionReplaced: clearSessionReplaced
+            ? false
+            : (sessionReplaced ?? this.sessionReplaced),
+        sessionReplacedMessage: clearSessionReplaced
+            ? null
+            : (sessionReplacedMessage ?? this.sessionReplacedMessage),
       );
 }
 
@@ -67,10 +81,20 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
           activeGymId: activeGymId,
         );
       } catch (e) {
+        final isReplaced = e is DioException &&
+            e.response?.data is Map &&
+            e.response?.data['code'] == 'SESSION_REPLACED';
+        final msg = isReplaced
+            ? (e.response?.data['message'] as String?)
+            : null;
         // If profile fetch fails, token is likely invalid or expired
         await storage.delete(key: _tokenKey);
         await storage.delete(key: _gymIdKey);
-        return const AuthState(status: AuthStatus.unauthenticated);
+        return AuthState(
+          status: AuthStatus.unauthenticated,
+          sessionReplaced: isReplaced,
+          sessionReplacedMessage: msg,
+        );
       }
     }
     return const AuthState(status: AuthStatus.unauthenticated);
@@ -110,12 +134,25 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
     }
   }
 
-  Future<void> logout() async {
+  Future<void> logout({
+    bool sessionReplaced = false,
+    String? sessionReplacedMessage,
+  }) async {
     final storage = ref.read(secureStorageProvider);
+    if (!sessionReplaced) {
+      try {
+        await ref.read(apiRepositoryProvider).logout();
+      } catch (_) {}
+    }
     await storage.delete(key: _tokenKey);
     await storage.delete(key: _gymIdKey);
-    state = const AsyncValue.data(
-        AuthState(status: AuthStatus.unauthenticated));
+    state = AsyncValue.data(
+      AuthState(
+        status: AuthStatus.unauthenticated,
+        sessionReplaced: sessionReplaced,
+        sessionReplacedMessage: sessionReplacedMessage,
+      ),
+    );
   }
 
   void setActiveGym(int gymId) {

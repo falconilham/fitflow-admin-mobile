@@ -435,5 +435,6 @@
   "memberImportRecordTx": "Record Financial Transaction",
   "memberImportTxDate": "Transaction Date",
   "memberImportPickDate": "Pick Date",
-  "memberImportSuccess": "Existing member imported successfully"
+  "memberImportSuccess": "Existing member imported successfully",
+  "sessionReplacedNotice": "Your session ended because this account was signed in on another device."
 }
