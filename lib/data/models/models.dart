@@ -24,6 +24,8 @@ class AdminInfo {
     return r == 'owner' || r == 'super_admin' || r == 'superadmin';
   }
 
+  bool get isSales => role.trim().toLowerCase() == 'sales';
+
   String get roleBadgeLabel {
     switch (role.trim().toLowerCase()) {
       case 'owner':
@@ -292,6 +294,11 @@ class AccessControl {
   static bool hasSessionPackagesFeature(List<String>? gymFeatures) {
     if (gymFeatures == null) return false;
     return gymFeatures.any((f) => f.toLowerCase() == 'session_packages');
+  }
+
+  static bool hasGateAccessFeature(List<String>? gymFeatures) {
+    if (gymFeatures == null) return false;
+    return gymFeatures.any((f) => f.toLowerCase() == 'gate_access');
   }
 }
 
@@ -731,6 +738,30 @@ class InvestorReport {
   }
 }
 
+int? _parseNullableInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is num) return value.toInt();
+  if (value is String) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) return null;
+    return num.tryParse(trimmed)?.toInt();
+  }
+  return null;
+}
+
+bool? _parseNullableBool(dynamic value) {
+  if (value == null) return null;
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  if (value is String) {
+    final lower = value.trim().toLowerCase();
+    if (lower == 'true' || lower == '1') return true;
+    if (lower == 'false' || lower == '0') return false;
+  }
+  return null;
+}
+
 class PackageIncludedAddOn {
   final int id;
   final int addOnId;
@@ -757,14 +788,20 @@ class PackageIncludedAddOn {
         ? Map<String, dynamic>.from(json['AddOnService'] as Map)
         : null;
     return PackageIncludedAddOn(
-      id: (json['id'] as num?)?.toInt() ?? 0,
-      addOnId: (json['addOnId'] as num?)?.toInt() ?? (json['id'] as num?)?.toInt() ?? 0,
+      id: _parseNullableInt(json['id']) ?? 0,
+      addOnId:
+          _parseNullableInt(json['addOnId']) ??
+          _parseNullableInt(json['id']) ??
+          0,
       name: json['name'] as String? ?? nested?['name'] as String? ?? '',
       icon: json['icon'] as String? ?? nested?['icon'] as String? ?? 'Footprints',
       type: json['type'] as String? ?? nested?['type'] as String? ?? 'RENTAL',
-      price: (json['price'] as num?)?.toInt() ?? (nested?['price'] as num?)?.toInt() ?? 0,
+      price:
+          _parseNullableInt(json['price']) ??
+          _parseNullableInt(nested?['price']) ??
+          0,
       pricingMode: json['pricingMode'] as String? ?? 'FREE',
-      discountedPrice: (json['discountedPrice'] as num?)?.toInt(),
+      discountedPrice: _parseNullableInt(json['discountedPrice']),
     );
   }
 
@@ -841,32 +878,32 @@ class MembershipPackage {
         (json['PackageAddOns'] as List?) ??
         const [];
     return MembershipPackage(
-      id: (json['id'] as num?)?.toInt() ?? 0,
+      id: _parseNullableInt(json['id']) ?? 0,
       name: json['name'] as String? ?? '',
-      durationMonths: (json['durationMonths'] as num?)?.toInt() ?? 1,
-      price: (json['price'] as num?)?.toInt() ?? 0,
-      originalPrice: (json['originalPrice'] as num?)?.toInt(),
+      durationMonths: _parseNullableInt(json['durationMonths']) ?? 1,
+      price: _parseNullableInt(json['price']) ?? 0,
+      originalPrice: _parseNullableInt(json['originalPrice']),
       type: json['type'] as String?,
       description: json['description'] as String?,
-      hasRegistrationFee: json['hasRegistrationFee'] as bool? ?? true,
-      totalSessions: (json['totalSessions'] as num?)?.toInt(),
+      hasRegistrationFee: _parseNullableBool(json['hasRegistrationFee']) ?? true,
+      totalSessions: _parseNullableInt(json['totalSessions']),
       sessionDuration:
-          (json['sessionDuration'] as num?)?.toInt() ??
-          (json['defaultDuration'] as num?)?.toInt(),
-      isActive: json['isActive'] as bool? ?? true,
-      memberCapacity: (json['memberCapacity'] as num?)?.toInt() ?? 1,
-      bonusPtSessions: (json['bonusPtSessions'] as num?)?.toInt() ?? 0,
-      bonusDays: (json['bonusDays'] as num?)?.toInt() ?? 0,
+          _parseNullableInt(json['sessionDuration']) ??
+          _parseNullableInt(json['defaultDuration']),
+      isActive: _parseNullableBool(json['isActive']) ?? true,
+      memberCapacity: _parseNullableInt(json['memberCapacity']) ?? 1,
+      bonusPtSessions: _parseNullableInt(json['bonusPtSessions']) ?? 0,
+      bonusDays: _parseNullableInt(json['bonusDays']) ?? 0,
       registrationFeeMode:
           json['registrationFeeMode'] as String? ?? 'PER_PERSON',
       applicableTo: json['applicableTo'] as String? ?? 'ALL',
       groupPartnerType: json['groupPartnerType'] as String? ?? 'ANY',
-      allowAddonMembers: json['allowAddonMembers'] as bool? ?? false,
-      addonPricePerMember: (json['addonPricePerMember'] as num?)?.toInt(),
-      campaignQuota: (json['campaignQuota'] as num?)?.toInt(),
-      overstayTolerance: (json['overstayTolerance'] as num?)?.toInt() ?? 0,
-      overstayFee: (json['overstayFee'] as num?)?.toInt() ?? 0,
-      overstayInterval: (json['overstayInterval'] as num?)?.toInt() ?? 30,
+      allowAddonMembers: _parseNullableBool(json['allowAddonMembers']) ?? false,
+      addonPricePerMember: _parseNullableInt(json['addonPricePerMember']),
+      campaignQuota: _parseNullableInt(json['campaignQuota']),
+      overstayTolerance: _parseNullableInt(json['overstayTolerance']) ?? 0,
+      overstayFee: _parseNullableInt(json['overstayFee']) ?? 0,
+      overstayInterval: _parseNullableInt(json['overstayInterval']) ?? 30,
       includedAddOns: rawAddOns
           .whereType<Map>()
           .map(
@@ -924,6 +961,8 @@ class GymSettings {
   final bool requireMemberId;
   final String? memberIdPrefix;
   final double taxRate;
+  final int packageExtensionDays;
+  final int packageExtensionPrice;
 
   const GymSettings({
     this.id = 0,
@@ -941,6 +980,8 @@ class GymSettings {
     this.requireMemberId = false,
     this.memberIdPrefix = 'MEM-',
     this.taxRate = 0.0,
+    this.packageExtensionDays = 30,
+    this.packageExtensionPrice = 100000,
   });
 
   factory GymSettings.fromJson(Map<String, dynamic> json) {
@@ -960,6 +1001,8 @@ class GymSettings {
       requireMemberId: json['requireMemberId'] as bool? ?? false,
       memberIdPrefix: json['memberIdPrefix'] as String? ?? 'MEM-',
       taxRate: (json['taxRate'] as num?)?.toDouble() ?? 0.0,
+      packageExtensionDays: _parseNullableInt(json['packageExtensionDays']) ?? 30,
+      packageExtensionPrice: _parseNullableInt(json['packageExtensionPrice']) ?? 100000,
     );
   }
 

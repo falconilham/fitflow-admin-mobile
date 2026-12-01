@@ -1204,4 +1204,235 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get memberArchiveSuccess => 'Member berhasil diarsipkan';
+
+  @override
+  String get membersSubtitle => 'Kelola keanggotaan aktif dan profil member.';
+
+  @override
+  String get membersImportShort => 'Import';
+
+  @override
+  String get membersAddBtn => 'Tambah Member';
+
+  @override
+  String get membersSearchHint => 'Cari nama atau email...';
+
+  @override
+  String get membersFilterAllShort => 'Semua';
+
+  @override
+  String get membersFilterExpiredShort => 'Berakhir';
+
+  @override
+  String get membersFilterExpiringShort => 'Segera Berakhir';
+
+  @override
+  String membersCountLabel(int count) {
+    return '$count member';
+  }
+
+  @override
+  String get membersSortNewest => 'Terbaru';
+
+  @override
+  String get membersSortOldest => 'Terlama';
+
+  @override
+  String get membersSortNameAsc => 'Nama A–Z';
+
+  @override
+  String get membersSortNameDesc => 'Nama Z–A';
+
+  @override
+  String get membersSortExpiring => 'Segera Berakhir';
+
+  @override
+  String get membersNoPackage => 'Tanpa paket';
+
+  @override
+  String membersValidUntil(String date) {
+    return 'Berlaku hingga $date';
+  }
+
+  @override
+  String get membersNoExpiry => 'Belum ada masa aktif';
+
+  @override
+  String membersSessionsLeft(int remaining, int total) {
+    return 'Sisa $remaining dari $total kunjungan';
+  }
+
+  @override
+  String get membersSessionsUsedLabel => 'Sesi terpakai';
+
+  @override
+  String get membersExtendShort => 'Perpanjang';
+
+  @override
+  String get membersLogVisit => 'Catat Kunjungan';
+
+  @override
+  String membersLogVisitSuccess(String name, int remaining, int total) {
+    return 'Kunjungan dicatat untuk $name. Sisa sesi: $remaining/$total';
+  }
+
+  @override
+  String get membersRestoreBtn => 'Pulihkan';
+
+  @override
+  String get membersPermanentDeleteBtn => 'Hapus Permanen';
+
+  @override
+  String get membersPermanentDeleteTitle => 'Hapus Permanen?';
+
+  @override
+  String membersPermanentDeleteDesc(String name) {
+    return 'Member $name dan seluruh riwayatnya akan dihapus permanen.';
+  }
+
+  @override
+  String get membersVisitHistory => 'Riwayat Kunjungan';
+
+  @override
+  String get membersSendWhatsapp => 'Kirim WhatsApp';
+
+  @override
+  String get membersActivate => 'Aktifkan';
+
+  @override
+  String get membersSuspend => 'Tangguhkan';
+
+  @override
+  String get membersEmptyTitle => 'Belum ada member';
+
+  @override
+  String get membersEmptyDesc =>
+      'Tidak ada member yang cocok dengan pencarian atau filter. Coba ubah filter atau tambah member baru.';
+
+  @override
+  String get membersStatusActive => 'Aktif';
+
+  @override
+  String get membersStatusExpired => 'Berakhir';
+
+  @override
+  String get membersStatusSuspended => 'Ditangguhkan';
+
+  @override
+  String get membersStatusArchived => 'Diarsipkan';
+
+  @override
+  String get pkgAutocompleteHint => 'Ketik nama atau harga paket...';
+
+  @override
+  String get pkgAutocompleteEmpty => 'Paket tidak ditemukan';
+
+  @override
+  String get pkgAutocompleteChange => 'Ganti';
+
+  @override
+  String get memberSetPasswordLabel => 'Set Password (Opsional)';
+
+  @override
+  String get memberSetPasswordHint => 'Kosongkan untuk atur via email';
+
+  @override
+  String get memberNoPackageOption => 'Tanpa Paket (Layanan Add-On Saja)';
+
+  @override
+  String get memberPromoCodeLabel => 'Kode Promo';
+
+  @override
+  String get memberApplyPromoBtn => 'Terapkan';
+
+  @override
+  String get memberPromoInvalid => 'Kode promo tidak valid';
+
+  @override
+  String get memberPromoDiscountLabel => 'Potongan Promo';
+
+  @override
+  String get memberPaymentCash => 'Tunai (Cash)';
+
+  @override
+  String get memberPaymentTransfer => 'Transfer Bank';
+
+  @override
+  String get memberPaymentCard => 'Kartu Debit / Kredit';
+
+  @override
+  String get memberSalesRepLabel =>
+      'Konsultan Sales / Closing Staff (Opsional)';
+
+  @override
+  String get memberNoSalesRep => 'Tanpa Sales (Walk-in / Direct Organik)';
+
+  @override
+  String get memberAddonsSection => 'Pilihan Layanan Add-On & Rental';
+
+  @override
+  String get memberAddonFreeIncluded => 'Gratis (Termasuk Paket)';
+
+  @override
+  String memberAddonDiscountPrice(String price) {
+    return 'Diskon: Rp $price';
+  }
+
+  @override
+  String get memberAddonRentalNotesHint =>
+      'Catatan rental (misal: Ukuran Sepatu 42)';
+
+  @override
+  String get memberAddonServiceNotesHint => 'Catatan layanan...';
+
+  @override
+  String get memberBillSummaryTitle => 'RINCIAN PEMBAYARAN KASIR';
+
+  @override
+  String get memberRegistrationFeeLabel => 'Biaya Registrasi';
+
+  @override
+  String memberRegistrationFeePerPerson(int count) {
+    return '$count orang';
+  }
+
+  @override
+  String get memberRegistrationFeePerPkg => '1x per paket';
+
+  @override
+  String get memberTotalReceivedLabel => 'Total Diterima';
+
+  @override
+  String memberExtendModeSwitch(int days) {
+    return 'Tambah Masa Aktif (+$days Hari)';
+  }
+
+  @override
+  String memberExtendModeDesc(String price) {
+    return 'Perpanjang masa berlaku sisa kunjungan seharga Rp $price';
+  }
+
+  @override
+  String get memberRenewSuccess => 'Membership berhasil diperpanjang';
+
+  @override
+  String get memberImportPriceOverride => 'Override Harga Manual';
+
+  @override
+  String get memberImportManualPrice => 'Harga Manual (Rp)';
+
+  @override
+  String get memberImportSkipVerify => 'Lewati Verifikasi Email';
+
+  @override
+  String get memberImportRecordTx => 'Catat ke Transaksi Keuangan';
+
+  @override
+  String get memberImportTxDate => 'Tanggal Transaksi';
+
+  @override
+  String get memberImportPickDate => 'Pilih Tanggal';
+
+  @override
+  String get memberImportSuccess => 'Member lama berhasil diimport';
 }

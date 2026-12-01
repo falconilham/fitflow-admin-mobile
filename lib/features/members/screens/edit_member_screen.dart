@@ -1,11 +1,12 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/api_repository.dart';
@@ -15,6 +16,7 @@ import '../../../data/models/models.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/utils/error_handler.dart';
 import '../../../shared/utils/format.dart';
+import '../../../shared/widgets/package_autocomplete_field.dart';
 import 'member_detail_screen.dart';
 
 class EditMemberScreen extends ConsumerStatefulWidget {
@@ -37,7 +39,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
   bool _generatingId = false;
   GymSettings _settings = const GymSettings();
 
-  File? _imageFile;
+  Uint8List? _imageBytes;
   String? _base64Image;
   String? _existingPhotoUrl;
   List<Member> _allMembers = [];
@@ -158,7 +160,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       if (pickedFile != null) {
         final bytes = await pickedFile.readAsBytes();
         setState(() {
-          _imageFile = File(pickedFile.path);
+          _imageBytes = bytes;
           _base64Image = 'data:image/jpeg;base64,${base64Encode(bytes)}';
         });
       }
@@ -304,6 +306,7 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
       activeGymId: authState?.activeGymId,
     );
     final hasPtFeature = AccessControl.hasPtFeature(features);
+    final hasGateAccess = AccessControl.hasGateAccessFeature(features);
 
     final emailRequired = _settings.mandatoryContact == 'email';
     final phoneRequired = _settings.mandatoryContact == 'phone';
@@ -378,13 +381,15 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  _label(l10n.memberRfidLabel),
-                  TextFormField(
-                    controller: _rfidCtrl,
-                    style: const TextStyle(color: AppColors.textPrimary),
-                    decoration: InputDecoration(hintText: l10n.memberRfidHint),
-                  ),
-                  const SizedBox(height: 14),
+                  if (hasGateAccess) ...[
+                    _label(l10n.memberRfidLabel),
+                    TextFormField(
+                      controller: _rfidCtrl,
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      decoration: InputDecoration(hintText: l10n.memberRfidHint),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
 
                   Row(
                     children: [
@@ -541,12 +546,12 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                       CircleAvatar(
                         radius: 40,
                         backgroundColor: AppColors.surface,
-                        backgroundImage: _imageFile != null
-                            ? FileImage(_imageFile!)
+                        backgroundImage: _imageBytes != null
+                            ? MemoryImage(_imageBytes!)
                             : (_existingPhotoUrl != null && _existingPhotoUrl!.isNotEmpty)
                                 ? NetworkImage(_existingPhotoUrl!) as ImageProvider
                                 : null,
-                        child: _imageFile == null && (_existingPhotoUrl == null || _existingPhotoUrl!.isEmpty)
+                        child: _imageBytes == null && (_existingPhotoUrl == null || _existingPhotoUrl!.isEmpty)
                             ? const Icon(Icons.person_rounded, size: 40, color: AppColors.textMuted)
                             : null,
                       ),
@@ -682,48 +687,14 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
                   if (_extendMode) ...[
                     const SizedBox(height: 14),
                     _label(l10n.memberSelectPackageSection),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<int>(
-                          value: _selectedPackageId,
-                          dropdownColor: AppColors.surface,
-                          isExpanded: true,
-                          style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
-                          hint: Text(l10n.memberSelectPackageOption, style: const TextStyle(color: AppColors.textMuted)),
-                          items: _packages.map((pkg) {
-                            return DropdownMenuItem<int>(
-                              value: pkg.id,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      pkg.name,
-                                      style: const TextStyle(fontWeight: FontWeight.w600),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Rp ${pkg.price.toString().replaceAllMapped(RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"), (m) => "${m[1]}.")}',
-                                    style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (val) {
-                            setState(() {
-                              _selectedPackageId = val;
-                            });
-                          },
-                        ),
-                      ),
+                    PackageAutocompleteField(
+                      packages: _packages,
+                      selectedPackageId: _selectedPackageId,
+                      onSelected: (pkg) {
+                        setState(() {
+                          _selectedPackageId = pkg.id;
+                        });
+                      },
                     ),
                     const SizedBox(height: 14),
                     _label(l10n.memberPaymentMethodLabel),
@@ -943,6 +914,45 @@ class _EditMemberScreenState extends ConsumerState<EditMemberScreen> {
               }).toList(),
             ),
           ],
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.accent,
+                  side: BorderSide(color: AppColors.accent.withAlpha(90)),
+                  backgroundColor: AppColors.accent.withAlpha(24),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: const Icon(LucideIcons.rotateCw, size: 14),
+                label: Text(l10n.membersExtendShort, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
+                onPressed: () => context.push('/members/${m.id}/renew'),
+              ),
+              if (m.phone != null && m.phone!.trim().isNotEmpty)
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF25D366),
+                    side: BorderSide(color: const Color(0xFF25D366).withAlpha(90)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                  icon: const Icon(LucideIcons.messageCircle, size: 14),
+                  label: const Text('WhatsApp', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
+                  onPressed: () async {
+                    final cleanPhone = formatWhatsAppNumber(m.phone!);
+                    final gymName = ref.read(authProvider).valueOrNull?.admin?.gym?.name ?? 'FitFlow Gym';
+                    final msg = Uri.encodeComponent(
+                      'Halo ${m.name}! Membership Anda di $gymName berlaku hingga ${formatDate(m.endDate)}.',
+                    );
+                    final url = Uri.parse('https://wa.me/$cleanPhone?text=$msg');
+                    if (await canLaunchUrl(url)) {
+                      await launchUrl(url, mode: LaunchMode.externalApplication);
+                    }
+                  },
+                ),
+            ],
+          ),
         ],
       ),
     );

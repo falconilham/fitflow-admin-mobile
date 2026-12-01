@@ -2293,6 +2293,426 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Member berhasil diarsipkan'**
   String get memberArchiveSuccess;
+
+  /// No description provided for @membersSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelola keanggotaan aktif dan profil member.'**
+  String get membersSubtitle;
+
+  /// No description provided for @membersImportShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Import'**
+  String get membersImportShort;
+
+  /// No description provided for @membersAddBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah Member'**
+  String get membersAddBtn;
+
+  /// No description provided for @membersSearchHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari nama atau email...'**
+  String get membersSearchHint;
+
+  /// No description provided for @membersFilterAllShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get membersFilterAllShort;
+
+  /// No description provided for @membersFilterExpiredShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Berakhir'**
+  String get membersFilterExpiredShort;
+
+  /// No description provided for @membersFilterExpiringShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Segera Berakhir'**
+  String get membersFilterExpiringShort;
+
+  /// No description provided for @membersCountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} member'**
+  String membersCountLabel(int count);
+
+  /// No description provided for @membersSortNewest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terbaru'**
+  String get membersSortNewest;
+
+  /// No description provided for @membersSortOldest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlama'**
+  String get membersSortOldest;
+
+  /// No description provided for @membersSortNameAsc.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama A–Z'**
+  String get membersSortNameAsc;
+
+  /// No description provided for @membersSortNameDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Z–A'**
+  String get membersSortNameDesc;
+
+  /// No description provided for @membersSortExpiring.
+  ///
+  /// In id, this message translates to:
+  /// **'Segera Berakhir'**
+  String get membersSortExpiring;
+
+  /// No description provided for @membersNoPackage.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa paket'**
+  String get membersNoPackage;
+
+  /// No description provided for @membersValidUntil.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku hingga {date}'**
+  String membersValidUntil(String date);
+
+  /// No description provided for @membersNoExpiry.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada masa aktif'**
+  String get membersNoExpiry;
+
+  /// No description provided for @membersSessionsLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa {remaining} dari {total} kunjungan'**
+  String membersSessionsLeft(int remaining, int total);
+
+  /// No description provided for @membersSessionsUsedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi terpakai'**
+  String get membersSessionsUsedLabel;
+
+  /// No description provided for @membersExtendShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Perpanjang'**
+  String get membersExtendShort;
+
+  /// No description provided for @membersLogVisit.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat Kunjungan'**
+  String get membersLogVisit;
+
+  /// No description provided for @membersLogVisitSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Kunjungan dicatat untuk {name}. Sisa sesi: {remaining}/{total}'**
+  String membersLogVisitSuccess(String name, int remaining, int total);
+
+  /// No description provided for @membersRestoreBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Pulihkan'**
+  String get membersRestoreBtn;
+
+  /// No description provided for @membersPermanentDeleteBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus Permanen'**
+  String get membersPermanentDeleteBtn;
+
+  /// No description provided for @membersPermanentDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus Permanen?'**
+  String get membersPermanentDeleteTitle;
+
+  /// No description provided for @membersPermanentDeleteDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Member {name} dan seluruh riwayatnya akan dihapus permanen.'**
+  String membersPermanentDeleteDesc(String name);
+
+  /// No description provided for @membersVisitHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat Kunjungan'**
+  String get membersVisitHistory;
+
+  /// No description provided for @membersSendWhatsapp.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim WhatsApp'**
+  String get membersSendWhatsapp;
+
+  /// No description provided for @membersActivate.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan'**
+  String get membersActivate;
+
+  /// No description provided for @membersSuspend.
+  ///
+  /// In id, this message translates to:
+  /// **'Tangguhkan'**
+  String get membersSuspend;
+
+  /// No description provided for @membersEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada member'**
+  String get membersEmptyTitle;
+
+  /// No description provided for @membersEmptyDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada member yang cocok dengan pencarian atau filter. Coba ubah filter atau tambah member baru.'**
+  String get membersEmptyDesc;
+
+  /// No description provided for @membersStatusActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get membersStatusActive;
+
+  /// No description provided for @membersStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Berakhir'**
+  String get membersStatusExpired;
+
+  /// No description provided for @membersStatusSuspended.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditangguhkan'**
+  String get membersStatusSuspended;
+
+  /// No description provided for @membersStatusArchived.
+  ///
+  /// In id, this message translates to:
+  /// **'Diarsipkan'**
+  String get membersStatusArchived;
+
+  /// No description provided for @pkgAutocompleteHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketik nama atau harga paket...'**
+  String get pkgAutocompleteHint;
+
+  /// No description provided for @pkgAutocompleteEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Paket tidak ditemukan'**
+  String get pkgAutocompleteEmpty;
+
+  /// No description provided for @pkgAutocompleteChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti'**
+  String get pkgAutocompleteChange;
+
+  /// No description provided for @memberSetPasswordLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Set Password (Opsional)'**
+  String get memberSetPasswordLabel;
+
+  /// No description provided for @memberSetPasswordHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan untuk atur via email'**
+  String get memberSetPasswordHint;
+
+  /// No description provided for @memberNoPackageOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa Paket (Layanan Add-On Saja)'**
+  String get memberNoPackageOption;
+
+  /// No description provided for @memberPromoCodeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode Promo'**
+  String get memberPromoCodeLabel;
+
+  /// No description provided for @memberApplyPromoBtn.
+  ///
+  /// In id, this message translates to:
+  /// **'Terapkan'**
+  String get memberApplyPromoBtn;
+
+  /// No description provided for @memberPromoInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode promo tidak valid'**
+  String get memberPromoInvalid;
+
+  /// No description provided for @memberPromoDiscountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan Promo'**
+  String get memberPromoDiscountLabel;
+
+  /// No description provided for @memberPaymentCash.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunai (Cash)'**
+  String get memberPaymentCash;
+
+  /// No description provided for @memberPaymentTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer Bank'**
+  String get memberPaymentTransfer;
+
+  /// No description provided for @memberPaymentCard.
+  ///
+  /// In id, this message translates to:
+  /// **'Kartu Debit / Kredit'**
+  String get memberPaymentCard;
+
+  /// No description provided for @memberSalesRepLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Konsultan Sales / Closing Staff (Opsional)'**
+  String get memberSalesRepLabel;
+
+  /// No description provided for @memberNoSalesRep.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa Sales (Walk-in / Direct Organik)'**
+  String get memberNoSalesRep;
+
+  /// No description provided for @memberAddonsSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilihan Layanan Add-On & Rental'**
+  String get memberAddonsSection;
+
+  /// No description provided for @memberAddonFreeIncluded.
+  ///
+  /// In id, this message translates to:
+  /// **'Gratis (Termasuk Paket)'**
+  String get memberAddonFreeIncluded;
+
+  /// No description provided for @memberAddonDiscountPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Diskon: Rp {price}'**
+  String memberAddonDiscountPrice(String price);
+
+  /// No description provided for @memberAddonRentalNotesHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan rental (misal: Ukuran Sepatu 42)'**
+  String get memberAddonRentalNotesHint;
+
+  /// No description provided for @memberAddonServiceNotesHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan layanan...'**
+  String get memberAddonServiceNotesHint;
+
+  /// No description provided for @memberBillSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'RINCIAN PEMBAYARAN KASIR'**
+  String get memberBillSummaryTitle;
+
+  /// No description provided for @memberRegistrationFeeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya Registrasi'**
+  String get memberRegistrationFeeLabel;
+
+  /// No description provided for @memberRegistrationFeePerPerson.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} orang'**
+  String memberRegistrationFeePerPerson(int count);
+
+  /// No description provided for @memberRegistrationFeePerPkg.
+  ///
+  /// In id, this message translates to:
+  /// **'1x per paket'**
+  String get memberRegistrationFeePerPkg;
+
+  /// No description provided for @memberTotalReceivedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total Diterima'**
+  String get memberTotalReceivedLabel;
+
+  /// No description provided for @memberExtendModeSwitch.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah Masa Aktif (+{days} Hari)'**
+  String memberExtendModeSwitch(int days);
+
+  /// No description provided for @memberExtendModeDesc.
+  ///
+  /// In id, this message translates to:
+  /// **'Perpanjang masa berlaku sisa kunjungan seharga Rp {price}'**
+  String memberExtendModeDesc(String price);
+
+  /// No description provided for @memberRenewSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Membership berhasil diperpanjang'**
+  String get memberRenewSuccess;
+
+  /// No description provided for @memberImportPriceOverride.
+  ///
+  /// In id, this message translates to:
+  /// **'Override Harga Manual'**
+  String get memberImportPriceOverride;
+
+  /// No description provided for @memberImportManualPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga Manual (Rp)'**
+  String get memberImportManualPrice;
+
+  /// No description provided for @memberImportSkipVerify.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewati Verifikasi Email'**
+  String get memberImportSkipVerify;
+
+  /// No description provided for @memberImportRecordTx.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat ke Transaksi Keuangan'**
+  String get memberImportRecordTx;
+
+  /// No description provided for @memberImportTxDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal Transaksi'**
+  String get memberImportTxDate;
+
+  /// No description provided for @memberImportPickDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Tanggal'**
+  String get memberImportPickDate;
+
+  /// No description provided for @memberImportSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Member lama berhasil diimport'**
+  String get memberImportSuccess;
 }
 
 class _AppLocalizationsDelegate

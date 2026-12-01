@@ -1201,4 +1201,234 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberArchiveSuccess => 'Member archived successfully';
+
+  @override
+  String get membersSubtitle => 'Manage active memberships and user profiles.';
+
+  @override
+  String get membersImportShort => 'Import';
+
+  @override
+  String get membersAddBtn => 'Add Member';
+
+  @override
+  String get membersSearchHint => 'Search by name or email...';
+
+  @override
+  String get membersFilterAllShort => 'All';
+
+  @override
+  String get membersFilterExpiredShort => 'Expired';
+
+  @override
+  String get membersFilterExpiringShort => 'Expiring';
+
+  @override
+  String membersCountLabel(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get membersSortNewest => 'Newest';
+
+  @override
+  String get membersSortOldest => 'Oldest';
+
+  @override
+  String get membersSortNameAsc => 'Name A–Z';
+
+  @override
+  String get membersSortNameDesc => 'Name Z–A';
+
+  @override
+  String get membersSortExpiring => 'Expiring soon';
+
+  @override
+  String get membersNoPackage => 'No active package';
+
+  @override
+  String membersValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get membersNoExpiry => 'No active period yet';
+
+  @override
+  String membersSessionsLeft(int remaining, int total) {
+    return '$remaining of $total visits left';
+  }
+
+  @override
+  String get membersSessionsUsedLabel => 'Sessions used';
+
+  @override
+  String get membersExtendShort => 'Extend';
+
+  @override
+  String get membersLogVisit => 'Log Visit';
+
+  @override
+  String membersLogVisitSuccess(String name, int remaining, int total) {
+    return 'Visit logged for $name. Remaining sessions: $remaining/$total';
+  }
+
+  @override
+  String get membersRestoreBtn => 'Restore';
+
+  @override
+  String get membersPermanentDeleteBtn => 'Permanent Delete';
+
+  @override
+  String get membersPermanentDeleteTitle => 'Permanent Delete?';
+
+  @override
+  String membersPermanentDeleteDesc(String name) {
+    return 'Member $name and associated history will be deleted permanently.';
+  }
+
+  @override
+  String get membersVisitHistory => 'Visit History';
+
+  @override
+  String get membersSendWhatsapp => 'Send WhatsApp';
+
+  @override
+  String get membersActivate => 'Activate';
+
+  @override
+  String get membersSuspend => 'Suspend';
+
+  @override
+  String get membersEmptyTitle => 'No members found';
+
+  @override
+  String get membersEmptyDesc =>
+      'No members match your search or filters. Try adjusting your filter or add a new member.';
+
+  @override
+  String get membersStatusActive => 'Active';
+
+  @override
+  String get membersStatusExpired => 'Expired';
+
+  @override
+  String get membersStatusSuspended => 'Suspended';
+
+  @override
+  String get membersStatusArchived => 'Archived';
+
+  @override
+  String get pkgAutocompleteHint => 'Type package name or price...';
+
+  @override
+  String get pkgAutocompleteEmpty => 'No matching package found';
+
+  @override
+  String get pkgAutocompleteChange => 'Change';
+
+  @override
+  String get memberSetPasswordLabel => 'Set Password (Optional)';
+
+  @override
+  String get memberSetPasswordHint => 'Leave empty to set via email';
+
+  @override
+  String get memberNoPackageOption => 'No Package (Add-On Services Only)';
+
+  @override
+  String get memberPromoCodeLabel => 'Promo Code';
+
+  @override
+  String get memberApplyPromoBtn => 'Apply';
+
+  @override
+  String get memberPromoInvalid => 'Invalid promo code';
+
+  @override
+  String get memberPromoDiscountLabel => 'Promo Discount';
+
+  @override
+  String get memberPaymentCash => 'Cash';
+
+  @override
+  String get memberPaymentTransfer => 'Bank Transfer';
+
+  @override
+  String get memberPaymentCard => 'Debit / Credit Card';
+
+  @override
+  String get memberSalesRepLabel =>
+      'Sales Consultant / Closing Staff (Optional)';
+
+  @override
+  String get memberNoSalesRep => 'No Sales Rep (Walk-in / Direct)';
+
+  @override
+  String get memberAddonsSection => 'Add-On & Rental Services';
+
+  @override
+  String get memberAddonFreeIncluded => 'Free (Included in Package)';
+
+  @override
+  String memberAddonDiscountPrice(String price) {
+    return 'Discount: Rp $price';
+  }
+
+  @override
+  String get memberAddonRentalNotesHint => 'Rental notes (e.g. Shoe size 42)';
+
+  @override
+  String get memberAddonServiceNotesHint => 'Service notes...';
+
+  @override
+  String get memberBillSummaryTitle => 'CASHIER PAYMENT SUMMARY';
+
+  @override
+  String get memberRegistrationFeeLabel => 'Registration Fee';
+
+  @override
+  String memberRegistrationFeePerPerson(int count) {
+    return '$count person(s)';
+  }
+
+  @override
+  String get memberRegistrationFeePerPkg => '1x per package';
+
+  @override
+  String get memberTotalReceivedLabel => 'Total Received';
+
+  @override
+  String memberExtendModeSwitch(int days) {
+    return 'Extend Active Days (+$days Days)';
+  }
+
+  @override
+  String memberExtendModeDesc(String price) {
+    return 'Extend remaining visit validity for Rp $price';
+  }
+
+  @override
+  String get memberRenewSuccess => 'Membership renewed successfully';
+
+  @override
+  String get memberImportPriceOverride => 'Override Price Manually';
+
+  @override
+  String get memberImportManualPrice => 'Manual Price (Rp)';
+
+  @override
+  String get memberImportSkipVerify => 'Skip Email Verification';
+
+  @override
+  String get memberImportRecordTx => 'Record Financial Transaction';
+
+  @override
+  String get memberImportTxDate => 'Transaction Date';
+
+  @override
+  String get memberImportPickDate => 'Pick Date';
+
+  @override
+  String get memberImportSuccess => 'Existing member imported successfully';
 }

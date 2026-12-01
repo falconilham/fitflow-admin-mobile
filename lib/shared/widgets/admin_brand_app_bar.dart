@@ -38,12 +38,73 @@ class AdminBrandAppBar extends ConsumerWidget {
     final primary = Theme.of(context).colorScheme.primary;
 
     final roleLabel = admin?.roleBadgeLabel ?? l10n.roleAdmin;
+    final canSwitchGym = gyms.length > 1;
+
+    final roleBadge = Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 3,
+      ),
+      decoration: BoxDecoration(
+        color: primary.withAlpha(36),
+        borderRadius: BorderRadius.circular(13),
+      ),
+      child: Text(
+        roleLabel,
+        style: GoogleFonts.figtree(
+          color: primary,
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.2,
+        ),
+      ),
+    );
+
+    final gymBranchSwitcher = InkWell(
+      onTap: canSwitchGym
+          ? () => showGymSwitcherBottomSheet(
+                context,
+                ref,
+                gyms,
+                activeGymId,
+              )
+          : null,
+      borderRadius: BorderRadius.circular(6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                activeGymName,
+                style: GoogleFonts.figtree(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            if (canSwitchGym) ...[
+              const SizedBox(width: 4),
+              const Icon(
+                LucideIcons.chevronDown,
+                size: 14,
+                color: AppColors.textSecondary,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
 
     return SafeArea(
       bottom: false,
       child: Container(
-        height: 70,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        constraints: const BoxConstraints(minHeight: 70),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         decoration: const BoxDecoration(
           color: AppColors.background,
           border: Border(
@@ -57,79 +118,59 @@ class AdminBrandAppBar extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: GymBrandHeaderLogo(
-                            branding: branding,
-                            fontSize: 17,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: primary.withAlpha(36),
-                          borderRadius: BorderRadius.circular(13),
-                        ),
-                        child: Text(
-                          roleLabel,
-                          style: GoogleFonts.figtree(
-                            color: primary,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.2,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  InkWell(
-                    onTap: gyms.length > 1
-                        ? () => showGymSwitcherBottomSheet(
-                              context,
-                              ref,
-                              gyms,
-                              activeGymId,
-                            )
-                        : null,
-                    borderRadius: BorderRadius.circular(6),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
+                  if (branding.hasWhiteLabel) ...[
+                    InkWell(
+                      onTap: canSwitchGym
+                          ? () => showGymSwitcherBottomSheet(
+                                context,
+                                ref,
+                                gyms,
+                                activeGymId,
+                              )
+                          : null,
+                      borderRadius: BorderRadius.circular(6),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Flexible(
-                            child: Text(
-                              activeGymName,
-                              style: GoogleFonts.figtree(
-                                color: AppColors.textSecondary,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: GymBrandHeaderLogo(
+                                branding: branding,
+                                fontSize: 17,
+                                maxNameWidth: 230,
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          const SizedBox(width: 4),
-                          const Icon(
-                            LucideIcons.chevronDown,
-                            size: 14,
-                            color: AppColors.textSecondary,
-                          ),
+                          if (canSwitchGym) ...[
+                            const SizedBox(width: 4),
+                            const Icon(
+                              LucideIcons.chevronDown,
+                              size: 14,
+                              color: AppColors.textSecondary,
+                            ),
+                          ],
                         ],
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 4),
+                  ] else ...[
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: GymBrandHeaderLogo(
+                        branding: branding,
+                        fontSize: 17,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    gymBranchSwitcher,
+                    const SizedBox(height: 4),
+                  ],
+                  roleBadge,
                 ],
               ),
             ),

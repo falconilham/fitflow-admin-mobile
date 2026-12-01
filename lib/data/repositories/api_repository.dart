@@ -56,13 +56,15 @@ class ApiRepository {
     return res.data as Map<String, dynamic>;
   }
 
-  Future<List<Member>> getMembers(int gymId,
-      {String? search,
-      String? status,
-      String? sortBy,
-      String? sortOrder,
-      int page = 1,
-      int limit = 10}) async {
+  Future<({List<Member> members, int total})> getMembersPage(
+    int gymId, {
+    String? search,
+    String? status,
+    String? sortBy,
+    String? sortOrder,
+    int page = 1,
+    int limit = 10,
+  }) async {
     final res = await _ref.read(dioProvider).get('/admin/members', queryParameters: {
       'gymId': gymId,
       if (search != null && search.isNotEmpty) 'search': search,
@@ -74,14 +76,39 @@ class ApiRepository {
     });
     final data = res.data;
     List<dynamic> rows;
+    int total;
     if (data is List) {
       rows = data;
+      total = rows.length;
     } else if (data is Map) {
       rows = data['data'] as List<dynamic>? ?? data['members'] as List<dynamic>? ?? [];
+      final rawTotal = data['pagination']?['total'] ?? data['total'];
+      total = rawTotal is num ? rawTotal.toInt() : rows.length;
     } else {
       rows = [];
+      total = 0;
     }
-    return rows.map((e) => Member.fromJson(e as Map<String, dynamic>)).toList();
+    final parsed = rows.map((e) => Member.fromJson(e as Map<String, dynamic>)).toList();
+    return (members: parsed, total: total);
+  }
+
+  Future<List<Member>> getMembers(int gymId,
+      {String? search,
+      String? status,
+      String? sortBy,
+      String? sortOrder,
+      int page = 1,
+      int limit = 10}) async {
+    final res = await getMembersPage(
+      gymId,
+      search: search,
+      status: status,
+      sortBy: sortBy,
+      sortOrder: sortOrder,
+      page: page,
+      limit: limit,
+    );
+    return res.members;
   }
 
   Future<int> getMembersTotal(int gymId, {String? search, String? status}) async {
@@ -176,6 +203,68 @@ class ApiRepository {
       queryParameters: {'packageId': packageId},
     );
     return res.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> extendMembership(
+    int memberId,
+    Map<String, dynamic> payload,
+  ) async {
+    final res = await _ref.read(dioProvider).post(
+      '/admin/members/$memberId/extend-membership',
+      data: payload,
+    );
+    if (res.data is Map<String, dynamic>) return res.data as Map<String, dynamic>;
+    if (res.data is Map) return Map<String, dynamic>.from(res.data as Map);
+    return {'success': true};
+  }
+
+  Future<Map<String, dynamic>> extendMemberTime(
+    int memberId, {
+    required int gymId,
+    required String paymentMethod,
+  }) async {
+    final res = await _ref.read(dioProvider).post(
+      '/admin/members/$memberId/extend-time',
+      data: {
+        'gymId': gymId,
+        'paymentMethod': paymentMethod,
+      },
+    );
+    if (res.data is Map<String, dynamic>) return res.data as Map<String, dynamic>;
+    if (res.data is Map) return Map<String, dynamic>.from(res.data as Map);
+    return {'success': true};
+  }
+
+  Future<List<Map<String, dynamic>>> getSalesStaff(int gymId) async {
+    final res = await _ref.read(dioProvider).get(
+      '/admin/sales/staff',
+      queryParameters: {'gymId': gymId},
+    );
+    final data = res.data;
+    if (data is! List) return [];
+    return data.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+  }
+
+  Future<Map<String, dynamic>> validatePromotion({
+    required String code,
+    required int gymId,
+    int? packageId,
+    required int amount,
+    required String purchaseType,
+  }) async {
+    final res = await _ref.read(dioProvider).post(
+      '/api/v1/promotions/validate',
+      data: {
+        'code': code.trim().toUpperCase(),
+        'gymId': gymId,
+        if (packageId != null && packageId > 0) 'packageId': packageId,
+        'amount': amount,
+        'purchaseType': purchaseType,
+      },
+    );
+    if (res.data is Map<String, dynamic>) return res.data as Map<String, dynamic>;
+    if (res.data is Map) return Map<String, dynamic>.from(res.data as Map);
+    return {};
   }
 
   // Packages

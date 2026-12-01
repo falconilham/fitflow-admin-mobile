@@ -142,10 +142,12 @@ class GymBrandHeaderLogo extends StatelessWidget {
     super.key,
     required this.branding,
     this.fontSize = 17,
+    this.maxNameWidth = 170,
   });
 
   final GymBranding branding;
   final double fontSize;
+  final double maxNameWidth;
 
   static String? resolveLogoUrl(String? rawLogo) {
     if (rawLogo == null) return null;
@@ -252,7 +254,7 @@ class GymBrandHeaderLogo extends StatelessWidget {
         logoWidget,
         SizedBox(width: fontSize * 0.45),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 170),
+          constraints: BoxConstraints(maxWidth: maxNameWidth),
           child: Text(
             branding.name.toUpperCase(),
             maxLines: 1,
