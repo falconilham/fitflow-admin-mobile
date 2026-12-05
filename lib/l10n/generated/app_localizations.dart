@@ -2714,6 +2714,48 @@ abstract class AppLocalizations {
   /// **'Member lama berhasil diimport'**
   String get memberImportSuccess;
 
+  /// No description provided for @memberStartDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal Mulai Membership'**
+  String get memberStartDateLabel;
+
+  /// No description provided for @memberStartDateToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari Ini'**
+  String get memberStartDateToday;
+
+  /// No description provided for @memberValidityPeriod.
+  ///
+  /// In id, this message translates to:
+  /// **'Masa Berlaku'**
+  String get memberValidityPeriod;
+
+  /// No description provided for @memberStatusScheduled.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadwal'**
+  String get memberStatusScheduled;
+
+  /// No description provided for @memberActiveTodayChip.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif Hari Ini'**
+  String get memberActiveTodayChip;
+
+  /// No description provided for @memberScheduledStartHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Membership baru mulai aktif & bisa check-in pada {date} ({days} hari lagi).'**
+  String memberScheduledStartHint(String date, int days);
+
+  /// No description provided for @memberActiveTodayHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Membership langsung aktif dan bisa check-in mulai hari ini.'**
+  String get memberActiveTodayHint;
+
   /// No description provided for @sessionReplacedNotice.
   ///
   /// In id, this message translates to:

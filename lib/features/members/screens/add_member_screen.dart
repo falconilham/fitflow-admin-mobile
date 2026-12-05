@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -122,6 +123,10 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
   int? _selectedTrainerId;
   int? _selectedSalesRepId;
   String _paymentMethod = 'Cash';
+  DateTime _startDate = () {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }();
   final List<PartnerMemberData> _partners = [];
   final Map<int, _SelectedAddOnState> _selectedAddOns = {};
 
@@ -563,6 +568,50 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
     return true;
   }
 
+  DateTime _todayDateOnly() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  Future<void> _pickStartDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _startDate,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null) {
+      setState(() {
+        _startDate = DateTime(picked.year, picked.month, picked.day);
+      });
+    }
+  }
+
+  DateTime _computePreviewEndDate(
+    DateTime startDate,
+    MembershipPackage? pkg, {
+    required bool hasSessionPackages,
+  }) {
+    if (pkg == null) {
+      return startDate.add(const Duration(days: 30));
+    }
+    final isPerVisit = pkg.type == 'SESSION' && !hasSessionPackages;
+    if (isPerVisit) {
+      return startDate;
+    }
+    if (pkg.type == 'SESSION') {
+      return startDate.add(
+        Duration(days: pkg.durationMonths > 0 ? pkg.durationMonths * 30 - 1 : 1),
+      );
+    }
+    if (pkg.type == 'WEEK') {
+      final weeks = pkg.durationMonths > 0 ? pkg.durationMonths : 1;
+      return startDate.add(Duration(days: weeks * 7 - 1));
+    }
+    final months = pkg.durationMonths > 0 ? pkg.durationMonths : 1;
+    return startDate.add(Duration(days: months * 30 - 1));
+  }
+
   Future<void> _submit({required bool hasPtFeature}) async {
     final l10n = AppLocalizations.of(context)!;
     final langCode = Localizations.localeOf(context).languageCode;
@@ -626,6 +675,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
         if (_rfidCtrl.text.isNotEmpty) 'rfidCardUid': _rfidCtrl.text.trim(),
         if (_passwordCtrl.text.isNotEmpty) 'password': _passwordCtrl.text,
         'packageId': _noPackageMode ? 0 : _selectedPkg,
+        'startDate': DateFormat('yyyy-MM-dd').format(_startDate),
         'paymentMethod': _paymentMethod,
         if (_appliedPromo != null) 'promoCode': _appliedPromo!.code,
         if (hasPtFeature && _selectedTrainerId != null)
@@ -675,6 +725,7 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
     );
     final hasPtFeature = AccessControl.hasPtFeature(features);
     final hasGateAccess = AccessControl.hasGateAccessFeature(features);
+    final hasSessionPackages = features?.contains('session_packages') ?? false;
     final primary = Theme.of(context).colorScheme.primary;
 
     final emailRequired = _settings.mandatoryContact == 'email';
@@ -1062,6 +1113,144 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
                       ),
                     ),
                 ],
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _label(l10n.memberStartDateLabel),
+                    if (_startDate != _todayDateOnly())
+                      GestureDetector(
+                        onTap: () => setState(() => _startDate = _todayDateOnly()),
+                        child: Text(
+                          l10n.memberStartDateToday,
+                          style: TextStyle(
+                            color: primary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                InkWell(
+                  onTap: _pickStartDate,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          LucideIcons.calendar,
+                          size: 18,
+                          color: AppColors.textSecondary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            DateFormat('dd MMM yyyy').format(_startDate),
+                            style: const TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          LucideIcons.chevronDown,
+                          size: 16,
+                          color: AppColors.textMuted,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Builder(
+                  builder: (context) {
+                    final today = _todayDateOnly();
+                    final previewEnd = _computePreviewEndDate(
+                      _startDate,
+                      selectedPkgObj,
+                      hasSessionPackages: hasSessionPackages,
+                    );
+                    final isFuture = _startDate.isAfter(today);
+                    final startsInDays =
+                        isFuture ? _startDate.difference(today).inDays : 0;
+                    final startLabel = DateFormat('dd MMM yyyy').format(_startDate);
+                    final endLabel = DateFormat('dd MMM yyyy').format(previewEnd);
+                    final accent =
+                        isFuture ? const Color(0xFF38BDF8) : const Color(0xFF22C55E);
+                    return Container(
+                      margin: const EdgeInsets.only(top: 10),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: accent.withAlpha(20),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: accent.withAlpha(75)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  '${l10n.memberValidityPeriod}: $startLabel – $endLabel',
+                                  style: const TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: accent.withAlpha(38),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  isFuture
+                                      ? l10n.memberStatusScheduled
+                                      : l10n.memberActiveTodayChip,
+                                  style: TextStyle(
+                                    color: accent,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            isFuture
+                                ? l10n.memberScheduledStartHint(
+                                    startLabel,
+                                    startsInDays,
+                                  )
+                                : l10n.memberActiveTodayHint,
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 11.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ],
 
               // Registration Fee Notice

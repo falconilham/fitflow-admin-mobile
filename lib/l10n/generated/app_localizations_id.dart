@@ -1437,6 +1437,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get memberImportSuccess => 'Member lama berhasil diimport';
 
   @override
+  String get memberStartDateLabel => 'Tanggal Mulai Membership';
+
+  @override
+  String get memberStartDateToday => 'Hari Ini';
+
+  @override
+  String get memberValidityPeriod => 'Masa Berlaku';
+
+  @override
+  String get memberStatusScheduled => 'Terjadwal';
+
+  @override
+  String get memberActiveTodayChip => 'Aktif Hari Ini';
+
+  @override
+  String memberScheduledStartHint(String date, int days) {
+    return 'Membership baru mulai aktif & bisa check-in pada $date ($days hari lagi).';
+  }
+
+  @override
+  String get memberActiveTodayHint =>
+      'Membership langsung aktif dan bisa check-in mulai hari ini.';
+
+  @override
   String get sessionReplacedNotice =>
       'Sesi Anda berakhir karena akun ini baru saja login di perangkat lain.';
 }

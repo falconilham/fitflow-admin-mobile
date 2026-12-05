@@ -436,5 +436,12 @@
   "memberImportTxDate": "Transaction Date",
   "memberImportPickDate": "Pick Date",
   "memberImportSuccess": "Existing member imported successfully",
+  "memberStartDateLabel": "Membership Start Date",
+  "memberStartDateToday": "Today",
+  "memberValidityPeriod": "Validity Period",
+  "memberStatusScheduled": "Scheduled",
+  "memberActiveTodayChip": "Active Today",
+  "memberScheduledStartHint": "Membership will activate and allow check-in starting {date} (in {days} day(s)).",
+  "memberActiveTodayHint": "Membership activates immediately and allows check-in today.",
   "sessionReplacedNotice": "Your session ended because this account was signed in on another device."
 }

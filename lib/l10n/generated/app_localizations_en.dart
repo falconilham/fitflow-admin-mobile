@@ -1433,6 +1433,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memberImportSuccess => 'Existing member imported successfully';
 
   @override
+  String get memberStartDateLabel => 'Membership Start Date';
+
+  @override
+  String get memberStartDateToday => 'Today';
+
+  @override
+  String get memberValidityPeriod => 'Validity Period';
+
+  @override
+  String get memberStatusScheduled => 'Scheduled';
+
+  @override
+  String get memberActiveTodayChip => 'Active Today';
+
+  @override
+  String memberScheduledStartHint(String date, int days) {
+    return 'Membership will activate and allow check-in starting $date (in $days day(s)).';
+  }
+
+  @override
+  String get memberActiveTodayHint =>
+      'Membership activates immediately and allows check-in today.';
+
+  @override
   String get sessionReplacedNotice =>
       'Your session ended because this account was signed in on another device.';
 }
