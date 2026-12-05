@@ -443,5 +443,6 @@
   "memberActiveTodayChip": "Active Today",
   "memberScheduledStartHint": "Membership will activate and allow check-in starting {date} (in {days} day(s)).",
   "memberActiveTodayHint": "Membership activates immediately and allows check-in today.",
+  "memberStartDatePastError": "Membership start date cannot be earlier than today.",
   "sessionReplacedNotice": "Your session ended because this account was signed in on another device."
 }

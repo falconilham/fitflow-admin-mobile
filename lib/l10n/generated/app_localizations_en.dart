@@ -1457,6 +1457,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Membership activates immediately and allows check-in today.';
 
   @override
+  String get memberStartDatePastError =>
+      'Membership start date cannot be earlier than today.';
+
+  @override
   String get sessionReplacedNotice =>
       'Your session ended because this account was signed in on another device.';
 }

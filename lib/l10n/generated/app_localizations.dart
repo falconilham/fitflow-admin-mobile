@@ -2756,6 +2756,12 @@ abstract class AppLocalizations {
   /// **'Membership langsung aktif dan bisa check-in mulai hari ini.'**
   String get memberActiveTodayHint;
 
+  /// No description provided for @memberStartDatePastError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal mulai membership tidak boleh kurang dari hari ini.'**
+  String get memberStartDatePastError;
+
   /// No description provided for @sessionReplacedNotice.
   ///
   /// In id, this message translates to:

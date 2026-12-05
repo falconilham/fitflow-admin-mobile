@@ -574,10 +574,12 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
   }
 
   Future<void> _pickStartDate() async {
+    final today = _todayDateOnly();
+    final safeInitial = _startDate.isBefore(today) ? today : _startDate;
     final picked = await showDatePicker(
       context: context,
-      initialDate: _startDate,
-      firstDate: DateTime(2020),
+      initialDate: safeInitial,
+      firstDate: today,
       lastDate: DateTime(2100),
     );
     if (picked != null) {
@@ -616,6 +618,15 @@ class _AddMemberScreenState extends ConsumerState<AddMemberScreen> {
     final l10n = AppLocalizations.of(context)!;
     final langCode = Localizations.localeOf(context).languageCode;
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (_startDate.isBefore(_todayDateOnly())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.memberStartDatePastError),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
     if (_settings.requireMemberId && _memberIdCtrl.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.memberIdRequired)),

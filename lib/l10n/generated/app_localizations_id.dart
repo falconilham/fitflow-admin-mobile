@@ -1461,6 +1461,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Membership langsung aktif dan bisa check-in mulai hari ini.';
 
   @override
+  String get memberStartDatePastError =>
+      'Tanggal mulai membership tidak boleh kurang dari hari ini.';
+
+  @override
   String get sessionReplacedNotice =>
       'Sesi Anda berakhir karena akun ini baru saja login di perangkat lain.';
 }
